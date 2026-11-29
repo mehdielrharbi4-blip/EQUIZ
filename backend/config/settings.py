@@ -90,12 +90,26 @@ WSGI_APPLICATION = "config.wsgi.application"
 # 7. DATABASE - TEMPORARY LOCAL CONFIGURATION
 # ============================================================
 
+
 DATABASES = {
     "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
+        "ENGINE": "django.db.backends.postgresql",
+        "NAME": os.environ["DB_NAME"],
+        "USER": os.environ["DB_USER"],
+        "PASSWORD": os.environ["DB_PASSWORD"],
+        "HOST": os.environ["DB_HOST"],
+        "PORT": os.environ.get("DB_PORT", "5432"),
+        "CONN_MAX_AGE": 0,
+        "OPTIONS": {
+            "sslmode": "verify-full",
+            "sslrootcert": str(
+                BASE_DIR / "certs" / "supabase-ca.crt"
+            ),
+            "connect_timeout": 10,
+        },
     }
 }
+
 
 
 # ============================================================

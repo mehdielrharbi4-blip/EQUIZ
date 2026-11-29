@@ -36,3 +36,37 @@ AI-powered educational assessment platform.
 ## Security
 
 Never commit .env files, passwords or private API keys.
+
+## Database infrastructure
+
+- Provider: Supabase
+- Environment: equiz-dev
+- Region: Frankfurt (eu-central-1)
+- Engine: PostgreSQL
+- Driver: Psycopg 3.3.9
+- Connection: Direct IPv6
+- Port: 5432
+- SSL mode: verify-full
+- TLS 1.3: verified
+- Vector extension: pgvector
+- Extension schema: extensions
+
+## Validation
+
+- Frontend lint: passed
+- TypeScript checks: passed
+- Frontend production build: passed
+- Backend health API: passed
+- Backend automated tests: 2/2 passed
+- PostgreSQL connection: passed
+- TLS encryption: passed
+- pgvector cosine distance: passed
+
+## Pending implementation
+
+- Database models and migrations
+- Supabase authentication
+- User roles and permissions
+- PDF storage
+- Frontend/backend integration
+- RAG and AI generation
