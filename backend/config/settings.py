@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "rest_framework",
+    "accounts",
 ]
 
 
@@ -157,6 +158,13 @@ STATIC_URL = "static/"
 # ============================================================
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+
+# ============================================================
+# 13. CUSTOM USER MODEL
+# ============================================================
+
+AUTH_USER_MODEL = "accounts.User"
 
 
 # ============================================================
