@@ -309,14 +309,38 @@ AUTH_USER_MODEL = "accounts.User"
 # ============================================================
 
 REST_FRAMEWORK = {
-    "DEFAULT_PERMISSION_CLASSES": [
-        "rest_framework.permissions.IsAuthenticated",
+    "DEFAULT_AUTHENTICATION_CLASSES": [
+        "accounts.authentication.SupabaseJWTAuthentication",
     ],
+    "DEFAULT_PERMISSION_CLASSES": [
+        # Refus par défaut : chaque vue métier déclare ses rôles.
+        "accounts.permissions.RolePermission",
+    ],
+    "UNAUTHENTICATED_USER": None,
+    "EXCEPTION_HANDLER": "accounts.exception_handlers.custom_exception_handler",
 }
 
 
 # ============================================================
-# 14. MOCKS POUR SERVICES EXTERNES (Supabase Auth, IA, Email)
+# 14. SUPABASE JWT AUTHENTICATION (TEST MOCKS)
+# ============================================================
+
+# Configuration JWT pour les tests avec clés mockées
+# Ces valeurs DOIVENT correspondre aux fixtures de test (tests_authentication.py)
+
+SUPABASE_URL = "https://test.supabase.co"
+SUPABASE_JWT_ISSUER = "https://test.supabase.co/auth/v1"
+SUPABASE_JWT_AUDIENCE = "authenticated"
+SUPABASE_JWT_ALGORITHM = "ES256"
+SUPABASE_JWKS_URL = "https://test.supabase.co/auth/v1/.well-known/jwks.json"
+SUPABASE_JWT_CLOCK_TOLERANCE = 30
+SUPABASE_JWT_MAX_TOKEN_SIZE = 8192
+SUPABASE_JWKS_CACHE_TTL = 300
+SUPABASE_JWKS_NETWORK_TIMEOUT = 5
+
+
+# ============================================================
+# 15. MOCKS POUR SERVICES EXTERNES (Supabase Auth, IA, Email)
 # ============================================================
 
 # Désactiver les appels réels à Supabase Auth pendant les tests

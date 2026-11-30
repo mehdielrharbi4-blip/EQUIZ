@@ -1,4 +1,3 @@
-
 import os
 from pathlib import Path
 from dotenv import load_dotenv
@@ -172,7 +171,45 @@ AUTH_USER_MODEL = "accounts.User"
 # ============================================================
 
 REST_FRAMEWORK = {
-    "DEFAULT_PERMISSION_CLASSES": [
-        "rest_framework.permissions.IsAuthenticated",
+    "DEFAULT_AUTHENTICATION_CLASSES": [
+        "accounts.authentication.SupabaseJWTAuthentication",
     ],
+    "DEFAULT_PERMISSION_CLASSES": [
+        # Refus par défaut : chaque vue métier déclare ses rôles.
+        "accounts.permissions.RolePermission",
+    ],
+    "UNAUTHENTICATED_USER": None,
+    "EXCEPTION_HANDLER": "accounts.exception_handlers.custom_exception_handler",
 }
+
+
+# ============================================================
+# 13. SUPABASE JWT AUTHENTICATION
+# ============================================================
+
+# URL de base Supabase (ex: https://xxx.supabase.co)
+SUPABASE_URL = os.environ["SUPABASE_URL"]
+
+# Issuer JWT (ex: https://xxx.supabase.co/auth/v1)
+SUPABASE_JWT_ISSUER = os.environ["SUPABASE_JWT_ISSUER"]
+
+# Audience JWT (ex: authenticated)
+SUPABASE_JWT_AUDIENCE = os.environ["SUPABASE_JWT_AUDIENCE"]
+
+# Algorithme JWT (seul ES256 supporté)
+SUPABASE_JWT_ALGORITHM = "ES256"
+
+# URL JWKS (ex: https://xxx.supabase.co/auth/v1/.well-known/jwks.json)
+SUPABASE_JWKS_URL = os.environ["SUPABASE_JWKS_URL"]
+
+# Tolérance d'horloge en secondes (max 30)
+SUPABASE_JWT_CLOCK_TOLERANCE = 30
+
+# Taille maximale du token en octets (8KB)
+SUPABASE_JWT_MAX_TOKEN_SIZE = 8192
+
+# TTL du cache JWKS en secondes (5 minutes)
+SUPABASE_JWKS_CACHE_TTL = 300
+
+# Timeout réseau pour fetch JWKS en secondes
+SUPABASE_JWKS_NETWORK_TIMEOUT = 5

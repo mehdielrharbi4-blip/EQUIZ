@@ -291,6 +291,12 @@ class User(AbstractUser):
     USERNAME_FIELD = "username"
     REQUIRED_FIELDS = ["email", "nom", "prenom", "role"]
 
+    # Alias pour accès via User.Role, User.Statut, etc. (usage dans permissions, tests, etc.)
+    Role = RoleChoices
+    Statut = StatutChoices
+    Langue = LangueChoices
+    Theme = ThemeChoices
+
     class Meta:
         db_table = "utilisateur"
         verbose_name = _("Utilisateur")
