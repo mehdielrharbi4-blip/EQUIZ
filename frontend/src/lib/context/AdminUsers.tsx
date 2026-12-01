@@ -6,15 +6,15 @@ import { useLanguage } from "./LanguageProvider"
 
 const labels = {
   fr: {
-    actions: "Actions", rename: "Modifier", disable: "Désactiver", enable: "Réactiver", reset: "Modifier le mot de passe", apply: "Confirmer", cancel: "Annuler", updated: "Compte mis à jour.", actionFailed: "Opération non confirmée. Vérifiez le compte avant de réessayer.", confirmDisable: "Bloquer les accès à E-QUIZ sans supprimer les données ?", confirmEnable: "Rétablir les accès à E-QUIZ ?",
+    actions: "Actions", delete: "Supprimer le compte", deleted: "Compte supprimé. Historique conservé.", removed: "Supprimé", confirmDelete: "Supprimer définitivement l’accès de ce compte ? Les données pédagogiques restent conservées.", rename: "Modifier", disable: "Désactiver", enable: "Réactiver", reset: "Modifier le mot de passe", apply: "Confirmer", cancel: "Annuler", updated: "Compte mis à jour.", actionFailed: "Opération non confirmée. Vérifiez le compte avant de réessayer.", confirmDisable: "Bloquer les accès à E-QUIZ sans supprimer les données ?", confirmEnable: "Rétablir les accès à E-QUIZ ?",
     title: "Gestion des utilisateurs", search: "Nom, prénom ou email", filter: "Rechercher", all: "Tous", role: "Rôle", status: "Statut", name: "Nom", first: "Prénom", email: "Email institutionnel", add: "Créer le compte", password: "Mot de passe", confirm: "Confirmer le mot de passe", passwordHint: "12 caractères minimum, 72 octets maximum.", mismatch: "Les mots de passe doivent correspondre et respecter la longueur.", loading: "Chargement…", error: "Impossible de charger les utilisateurs.", empty: "Aucun utilisateur trouvé.", prev: "Précédent", next: "Suivant", page: "Page", disabled: "Création indisponible : configuration serveur requise.", sent: "Compte créé. Connexion immédiatement disponible.", conflict: "Adresse déjà utilisée ou compte en conflit.", review: "Création non confirmée. Le compte reste bloqué pour vérification. Ne renvoyez pas la demande.", failed: "Création non confirmée. Consultez la liste avant de réessayer.", invalid: "Vérifiez les informations saisies.", linked: "Identité associée", unlinked: "Identité non associée", ADMIN: "Administrateur", TEACHER: "Professeur", STUDENT: "Étudiant", INVITE: "Création à vérifier", ACTIF: "Actif", DESACTIVE: "Désactivé",
   },
   en: {
-    actions: "Actions", rename: "Edit", disable: "Disable", enable: "Reactivate", reset: "Change password", apply: "Confirm", cancel: "Cancel", updated: "Account updated.", actionFailed: "Operation unconfirmed. Check the account before retrying.", confirmDisable: "Block E-QUIZ access without deleting data?", confirmEnable: "Restore E-QUIZ access?",
+    actions: "Actions", delete: "Delete account", deleted: "Account deleted. History retained.", removed: "Deleted", confirmDelete: "Permanently remove this account’s access? Academic history is retained.", rename: "Edit", disable: "Disable", enable: "Reactivate", reset: "Change password", apply: "Confirm", cancel: "Cancel", updated: "Account updated.", actionFailed: "Operation unconfirmed. Check the account before retrying.", confirmDisable: "Block E-QUIZ access without deleting data?", confirmEnable: "Restore E-QUIZ access?",
     title: "User management", search: "Name or email", filter: "Search", all: "All", role: "Role", status: "Status", name: "Last name", first: "First name", email: "Institutional email", add: "Create account", password: "Password", confirm: "Confirm password", passwordHint: "At least 12 characters, at most 72 bytes.", mismatch: "Passwords must match and meet the length requirements.", loading: "Loading…", error: "Unable to load users.", empty: "No users found.", prev: "Previous", next: "Next", page: "Page", disabled: "Creation unavailable: server configuration required.", sent: "Account created. Sign-in is available immediately.", conflict: "Email already used or account conflict.", review: "Creation unconfirmed. Account blocked for review. Do not resend.", failed: "Creation unconfirmed. Check the list before retrying.", invalid: "Check the information entered.", linked: "Identity linked", unlinked: "Identity not linked", ADMIN: "Administrator", TEACHER: "Teacher", STUDENT: "Student", INVITE: "Creation pending review", ACTIF: "Active", DESACTIVE: "Disabled",
   },
   ar: {
-    actions: "الإجراءات", rename: "تعديل", disable: "تعطيل", enable: "إعادة تفعيل", reset: "تغيير كلمة المرور", apply: "تأكيد", cancel: "إلغاء", updated: "تم تحديث الحساب.", actionFailed: "لم يتم تأكيد العملية. تحقق من الحساب قبل المحاولة مجددًا.", confirmDisable: "منع الوصول دون حذف البيانات؟", confirmEnable: "استعادة الوصول؟",
+    actions: "الإجراءات", delete: "حذف الحساب", deleted: "تم حذف الحساب مع حفظ السجل.", removed: "محذوف", confirmDelete: "حذف الوصول نهائيًا؟ سيتم الاحتفاظ بالسجل الأكاديمي.", rename: "تعديل", disable: "تعطيل", enable: "إعادة تفعيل", reset: "تغيير كلمة المرور", apply: "تأكيد", cancel: "إلغاء", updated: "تم تحديث الحساب.", actionFailed: "لم يتم تأكيد العملية. تحقق من الحساب قبل المحاولة مجددًا.", confirmDisable: "منع الوصول دون حذف البيانات؟", confirmEnable: "استعادة الوصول؟",
     title: "إدارة المستخدمين", search: "الاسم أو البريد الإلكتروني", filter: "بحث", all: "الكل", role: "الدور", status: "الحالة", name: "الاسم العائلي", first: "الاسم الشخصي", email: "البريد الإلكتروني المؤسسي", add: "إنشاء الحساب", password: "كلمة المرور", confirm: "تأكيد كلمة المرور", passwordHint: "12 حرفًا على الأقل و72 بايت على الأكثر.", mismatch: "يجب تطابق كلمتي المرور واحترام الطول المطلوب.", loading: "جار التحميل…", error: "تعذر تحميل المستخدمين.", empty: "لم يتم العثور على مستخدمين.", prev: "السابق", next: "التالي", page: "صفحة", disabled: "إنشاء الحساب غير متاح حتى إعداد الخادم.", sent: "تم إنشاء الحساب. يمكن تسجيل الدخول فورًا.", conflict: "البريد مستخدم أو يوجد تعارض في الحساب.", review: "لم يتم تأكيد الإنشاء. الحساب معطل حتى المراجعة. لا تعِد إرسال الطلب.", failed: "لم يتم تأكيد الإنشاء. تحقق من القائمة قبل إعادة المحاولة.", invalid: "تحقق من المعلومات المدخلة.", linked: "الهوية مرتبطة", unlinked: "الهوية غير مرتبطة", ADMIN: "مسؤول", TEACHER: "أستاذ", STUDENT: "طالب", INVITE: "إنشاء قيد المراجعة", ACTIF: "نشط", DESACTIVE: "معطل",
   },
 } as const
@@ -23,8 +23,8 @@ type Role = "ADMIN" | "TEACHER" | "STUDENT"
 type Status = "INVITE" | "ACTIF" | "DESACTIVE"
 type Entry = { id: string; nom: string; prenom: string; email: string; role: Role; statut: Status; date_creation: string; identity_linked: boolean }
 type Directory = { results: Entry[]; page: number; has_next: boolean; creation_enabled: boolean }
-type Action = "rename" | "disable" | "enable" | "password"
-type Notice = "updated" | "actionFailed" | "sent" | "conflict" | "review" | "failed" | "invalid" | "mismatch"
+type Action = "rename" | "disable" | "enable" | "password" | "delete"
+type Notice = "deleted" | "updated" | "actionFailed" | "sent" | "conflict" | "review" | "failed" | "invalid" | "mismatch"
 const roles = ["ADMIN", "TEACHER", "STUDENT"] as const
 const statuses = ["INVITE", "ACTIF", "DESACTIVE"] as const
 const endpoint = `${(process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000").replace(/\/+$/, "")}/api/admin/users/`
@@ -76,7 +76,10 @@ export function AdminUsers({ token }: { token: string }) {
         const result = await fetch(`${endpoint}?${params}`, { headers: { Authorization: `Bearer ${token}` }, cache: "no-store", redirect: "error", signal: controller.signal })
         if (result.ok) {
           const body: unknown = await result.json()
-          if (isDirectory(body) && body.page === query.page) value = body
+          if (isDirectory(body) && body.page === query.page) value = {
+            ...body,
+            results: body.results.filter(row => !(row.role !== "ADMIN" && row.statut === "DESACTIVE" && !row.identity_linked)),
+          }
         }
       } catch { /* no stale or unverified directory */ }
       if (!controller.signal.aborted) setLoaded({ query, value })
@@ -146,7 +149,7 @@ export function AdminUsers({ token }: { token: string }) {
       const response = await fetch(`${endpoint}${encodeURIComponent(entry.id)}/`, { method: "POST", headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" }, body: JSON.stringify(payload), cache: "no-store", redirect: "error", signal: controller.signal })
       const body: unknown = await response.json()
       if (controller.signal.aborted) return
-      if (response.status === 200 && isEntry(body) && body.id === entry.id) setNotice("updated")
+      if (response.status === 200 && isEntry(body) && body.id === entry.id && (action !== "delete" || (body.statut === "DESACTIVE" && !body.identity_linked))) setNotice(action === "delete" ? "deleted" : "updated")
       else setNotice("actionFailed")
     } catch {
       if (!controller.signal.aborted) setNotice("actionFailed")
@@ -160,7 +163,7 @@ export function AdminUsers({ token }: { token: string }) {
   return (
     <section className="eq-users space-y-5">
       <h2>{text.title}</h2>
-      {notice && <p role={notice === "sent" || notice === "updated" ? "status" : "alert"}>{text[notice]}</p>}
+      {notice && <p role={notice === "sent" || notice === "updated" || notice === "deleted" ? "status" : "alert"}>{text[notice]}</p>}
       <div className="eq-feature space-y-4">
         <form className="eq-user-form" onSubmit={search}>
           <label>{text.search}<input value={q} maxLength={150} onChange={e => setQ(e.target.value)} /></label>
@@ -174,6 +177,7 @@ export function AdminUsers({ token }: { token: string }) {
               <button type="button" className="eq-user-secondary" disabled={pending} onClick={() => choose(u, "rename")}>{text.rename}</button>
               <button type="button" className="eq-user-secondary" disabled={pending} onClick={() => choose(u, u.statut === "ACTIF" ? "disable" : "enable")}>{u.statut === "ACTIF" ? text.disable : text.enable}</button>
               <button type="button" className="eq-user-secondary" disabled={pending || !data.creation_enabled} onClick={() => choose(u, "password")}>{text.reset}</button>
+              <button type="button" className="eq-user-secondary text-red-600" disabled={pending || !data.creation_enabled} onClick={() => choose(u, "delete")}>{text.delete}</button>
             </div>}</td></tr>)}
           </tbody></table></div>
         )}
@@ -184,6 +188,7 @@ export function AdminUsers({ token }: { token: string }) {
         <fieldset className="eq-user-form" disabled={pending}>
           {selected.action === "rename" && <><label>{text.name}<input required maxLength={150} value={editNom} onChange={e => setEditNom(e.target.value)} /></label><label>{text.first}<input required maxLength={150} value={editPrenom} onChange={e => setEditPrenom(e.target.value)} /></label></>}
           {selected.action === "password" && <><label>{text.password}<input type="password" required minLength={12} maxLength={72} dir="ltr" autoComplete="new-password" value={editPassword} onChange={e => setEditPassword(e.target.value)} /></label><label>{text.confirm}<input type="password" required minLength={12} maxLength={72} dir="ltr" autoComplete="new-password" value={editConfirm} onChange={e => setEditConfirm(e.target.value)} /></label><p className="eq-muted">{text.passwordHint}</p></>}
+          {selected.action === "delete" && <p role="alert">{text.confirmDelete} <span dir="ltr">{selected.entry.email}</span></p>}
           {selected.action === "disable" && <p>{text.confirmDisable}</p>}
           {selected.action === "enable" && <p>{text.confirmEnable}</p>}
           <button type="submit" className="eq-user-primary">{pending ? text.loading : text.apply}</button>

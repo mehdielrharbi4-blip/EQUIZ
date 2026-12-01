@@ -12,7 +12,7 @@ export type { AuthUser } from "./auth-coordinator"
 
 interface AuthContextType extends AuthState {
   signIn: (email: string, password: string) => Promise<{ error: string | null }>
-  signOut: () => Promise<void>
+  signOut: () => Promise<boolean>
   refreshUser: () => Promise<AuthUser | null>
   isAuthenticated: boolean
   isAdmin: boolean

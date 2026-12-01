@@ -69,3 +69,39 @@ class AutorisationEnseignant(models.Model):
             models.UniqueConstraint(fields=["enseignant", "promotion"], condition=Q(fin__isnull=True), name="enseignant_promotion_active_unique"),
             models.CheckConstraint(condition=Q(fin__isnull=True) | Q(fin__gte=F("debut")), name="autorisation_dates_valides"),
         ]
+
+
+class Module(models.Model):
+    """One module owned by a teacher in one promotion."""
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    titre = models.CharField(max_length=180)
+    code = models.CharField(max_length=64)
+    icone = models.CharField(max_length=16)
+    # Pedagogical orientation IDs, never the student response format.
+    types_autorises = models.JSONField(default=list)
+    enseignant = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="modules_enseignes")
+    promotion = models.ForeignKey(Promotion, on_delete=models.PROTECT, related_name="modules")
+    date_creation = models.DateTimeField(default=timezone.now)
+    date_archivage = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        db_table = "module_pedagogique"
+        constraints = [
+            models.UniqueConstraint(Lower("code"), name="module_code_unique_ci"),
+            models.CheckConstraint(condition=~Q(titre="") & ~Q(code=""), name="module_non_vide"),
+        ]
+
+
+class Chapitre(models.Model):
+    """Course support metadata; file deposit will be introduced in C."""
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    module = models.ForeignKey(Module, on_delete=models.PROTECT, related_name="chapitres")
+    titre = models.CharField(max_length=180)
+    date_creation = models.DateTimeField(default=timezone.now)
+    date_archivage = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        db_table = "chapitre"
+        constraints = [
+            models.CheckConstraint(condition=~Q(titre=""), name="chapitre_titre_non_vide"),
+        ]

@@ -2,7 +2,7 @@
 import json
 from urllib.parse import urlsplit
 from urllib.request import Request, build_opener, HTTPRedirectHandler
-from urllib.error import URLError
+from urllib.error import HTTPError, URLError
 from uuid import UUID
 
 from django.conf import settings
@@ -80,5 +80,37 @@ def reset_identity_password(*, uid, email, password):
         user = json.loads(raw)
         if UUID(user["id"]) != uid or user["email"].lower() != email.lower():
             raise CreationUncertain()
+    except (URLError, OSError, ValueError, TypeError, KeyError, AttributeError):
+        raise CreationUncertain() from None
+
+
+
+def delete_identity(*, uid, email):
+    """Delete only a verified linked Auth identity; never delete by email."""
+    if not creation_enabled():
+        raise CreationUncertain()
+    try:
+        uid = UUID(str(uid))
+        if uid.int == 0:
+            raise CreationUncertain()
+        url = settings.SUPABASE_URL.rstrip("/") + "/auth/v1/admin/users/" + str(uid)
+        headers = {"apikey": settings.EQUIZ_SUPABASE_SECRET_KEY, "Accept": "application/json", "Content-Type": "application/json"}
+        opener = build_opener(NoRedirect())
+        try:
+            with opener.open(Request(url, headers=headers, method="GET"), timeout=10) as response:
+                raw = response.read(65537)
+                if response.status != 200 or len(raw) > 65536:
+                    raise CreationUncertain()
+        except HTTPError as error:
+            # Only an explicit provider user-not-found is safe to reconcile.
+            if error.code == 404 and json.loads(error.read(65537)).get("error_code") == "user_not_found":
+                return
+            raise CreationUncertain() from None
+        user = json.loads(raw)
+        if UUID(user["id"]) != uid or user["email"].lower() != email.lower():
+            raise CreationUncertain()
+        with opener.open(Request(url, headers=headers, method="DELETE"), timeout=10) as response:
+            if not 200 <= response.status < 300:
+                raise CreationUncertain()
     except (URLError, OSError, ValueError, TypeError, KeyError, AttributeError):
         raise CreationUncertain() from None

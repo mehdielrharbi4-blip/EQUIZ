@@ -268,8 +268,8 @@ export class AuthCoordinator {
     }
   }
 
-  signOut = async (): Promise<void> => {
-    if (!this.active || this.signingOut) return
+  signOut = async (): Promise<boolean> => {
+    if (!this.active || this.signingOut) return false
     this.signingOut = true
     this.boundary += 1
     this.blocked = true
@@ -284,8 +284,10 @@ export class AuthCoordinator {
       if (login) await login.catch(() => undefined)
       const { error } = await this.auth.signOut()
       if (this.current(generation)) this.clear(error ? LOGOUT_ERROR : null)
+      return !error
     } catch {
       if (this.current(generation)) this.clear(LOGOUT_ERROR)
+      return false
     } finally {
       this.signingOut = false
     }

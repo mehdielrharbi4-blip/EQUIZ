@@ -17,6 +17,8 @@ import LoginPage from "@/app/login/page"
 
 const mockPush = jest.fn()
 const mockRefresh = jest.fn()
+const mockReplaceSessionPage = jest.fn()
+jest.mock("@/lib/context/session-navigation", () => ({ replaceSessionPage: (path: string) => mockReplaceSessionPage(path) }))
 
 const mockRouter = {
   push: mockPush,
@@ -315,8 +317,11 @@ describe("Login Page", () => {
         })
       )
 
-      expect(mockPush).toHaveBeenCalledWith("/")
-      expect(mockRefresh).toHaveBeenCalled()
+      expect(mockReplaceSessionPage).toHaveBeenCalledWith("/")
+      expect(mockRefresh).not.toHaveBeenCalled()
+      expect(screen.getByLabelText(/email institutionnel/i)).toHaveValue("")
+      expect(getPasswordInput()).toHaveValue("")
+      expect(submitButton).toBeEnabled()
     })
   })
 
@@ -337,7 +342,7 @@ describe("Login Page", () => {
 
     expect(mockSignInWithPassword).toHaveBeenCalled()
     expect(mockFetch).not.toHaveBeenCalled()
-    expect(mockPush).not.toHaveBeenCalled()
+    expect(mockReplaceSessionPage).not.toHaveBeenCalled()
 
     expect(submitButton).toBeEnabled()
   })
@@ -422,8 +427,8 @@ describe("Login Page", () => {
     const submitButton = await renderLogin()
     fillCredentials()
     fireEvent.click(submitButton)
-    await waitFor(() => expect(mockPush).toHaveBeenCalledWith("/"))
-    expect(mockPush).toHaveBeenCalledTimes(1)
+    await waitFor(() => expect(mockReplaceSessionPage).toHaveBeenCalledWith("/"))
+    expect(mockReplaceSessionPage).toHaveBeenCalledTimes(1)
   })
 
 })

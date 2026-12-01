@@ -3,6 +3,7 @@ from unittest.mock import patch
 from uuid import uuid4
 
 from django.test import TestCase, override_settings
+from django.utils import timezone
 from rest_framework.test import APIClient
 
 from .jwt_service import JWTClaims
@@ -51,6 +52,16 @@ class AdminUsersTests(TestCase):
         for entry in response.data["results"]:
             self.assertEqual(set(entry), {"id", "nom", "prenom", "email", "role", "statut", "date_creation", "identity_linked"})
             self.assertTrue(entry["identity_linked"])
+
+    def test_directory_keeps_reversible_disabled_users(self):
+        self.teacher.statut = User.Statut.DESACTIVE
+        self.teacher.is_active = False
+        self.teacher.date_desactivation = timezone.now()
+        self.teacher.save(update_fields=["statut", "is_active", "date_desactivation"])
+        self.authenticate(self.admin)
+        results = self.client.get(PATH, {"statut": "DESACTIVE"}).data["results"]
+        self.assertEqual([row["id"] for row in results], [str(self.teacher.pk)])
+        self.assertTrue(results[0]["identity_linked"])
 
     def test_filters(self):
         self.authenticate(self.admin)
@@ -241,3 +252,56 @@ class ResetTransportTests(TestCase):
         response.read.return_value = json.dumps({"id": str(uuid4()), "email": "test@example.com"}).encode()
         with self.assertRaises(CreationUncertain):
             reset_identity_password(uid=uid, email="test@example.com", password="Replacement-12345")
+
+
+class DeleteAccountTests(TestCase):
+    setUp = AdminUsersTests.setUp
+    make_user = AdminUsersTests.make_user
+    authenticate = AdminUsersTests.authenticate
+    action = AccountActionTests.action
+
+    @patch("accounts.admin_users.creation_enabled", return_value=True)
+    @patch("accounts.admin_users.delete_identity")
+    def test_admin_deletes_auth_but_keeps_profile(self, provider, enabled):
+        self.authenticate(self.admin)
+        uid = self.teacher.auth_user_id
+        response = self.action(self.teacher, {"action": "delete"})
+        self.assertEqual(response.status_code, 200)
+        provider.assert_called_once_with(uid=uid, email=self.teacher.email)
+        self.teacher.refresh_from_db()
+        self.assertFalse(self.teacher.is_active)
+        self.assertEqual(self.teacher.statut, User.Statut.DESACTIVE)
+        self.assertIsNone(self.teacher.auth_user_id)
+        self.assertEqual(self.action(self.teacher, {"action": "enable"}).status_code, 409)
+        directory = self.client.get(PATH).data["results"]
+        self.assertNotIn(str(self.teacher.pk), [row["id"] for row in directory])
+        self.assertTrue(User.objects.filter(pk=self.teacher.pk).exists())
+
+    @patch("accounts.admin_users.creation_enabled", return_value=True)
+    @patch("accounts.admin_users.delete_identity", side_effect=CreationUncertain)
+    def test_provider_failure_leaves_access_blocked(self, provider, enabled):
+        self.authenticate(self.admin)
+        uid = self.student.auth_user_id
+        self.assertEqual(self.action(self.student, {"action": "delete"}).status_code, 503)
+        self.student.refresh_from_db()
+        self.assertFalse(self.student.is_active)
+        self.assertEqual(self.student.auth_user_id, uid)
+
+    @patch("accounts.admin_users.creation_enabled", return_value=True)
+    @patch("accounts.admin_users.delete_identity")
+    def test_protect_admin_and_deny_teacher(self, provider, enabled):
+        self.authenticate(self.teacher)
+        self.assertEqual(self.action(self.student, {"action": "delete"}).status_code, 403)
+        self.authenticate(self.admin)
+        self.assertEqual(self.action(self.admin, {"action": "delete"}).status_code, 403)
+        provider.assert_not_called()
+
+    @patch("accounts.admin_users.creation_enabled", return_value=True)
+    @patch("accounts.admin_users.delete_identity")
+    @patch("accounts.admin_users.create_identity", return_value=uuid4())
+    def test_recreate_email_without_reusing_history(self, create, delete, enabled):
+        self.authenticate(self.admin)
+        self.assertEqual(self.action(self.teacher, {"action": "delete"}).status_code, 200)
+        response = self.client.post(PATH, {**self.payload, "email": self.teacher.email}, format="json")
+        self.assertEqual(response.status_code, 201)
+        self.assertNotEqual(response.data["id"], str(self.teacher.pk))

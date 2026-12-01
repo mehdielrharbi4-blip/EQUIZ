@@ -26,12 +26,12 @@ describe("Student dashboard", () => {
     expect(screen.getByRole("heading", { name: "Espace étudiant" })).toBeInTheDocument()
     expect(screen.getByText("Test Example")).toBeInTheDocument()
   })
-  it("lists only planned role features, without active fake actions", () => {
+  it("lists role features and the module entry without fake actions", () => {
     show()
     for (const label of ["Mes cours", "Générer un quiz", "Mes corrections", "Ma progression"]) {
       expect(screen.getByRole("heading", { name: label })).toBeInTheDocument()
     }
-    expect(screen.getAllByText("Non disponible à cette étape")).toHaveLength(4)
+    expect(screen.getAllByText("Non disponible à cette étape")).toHaveLength(3)
     expect(screen.queryByRole("link")).not.toBeInTheDocument()
   })
   it("does not show misleading metrics or forbidden functions", () => {

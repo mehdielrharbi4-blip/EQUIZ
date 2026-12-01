@@ -103,3 +103,22 @@ it("changes a linked teacher password only through the administrative action", a
   expect(await screen.findByText("Compte mis à jour.")).toBeInTheDocument()
   expect(mockFetch).toHaveBeenCalledWith(expect.stringMatching(/teacher-id\/$/), expect.objectContaining({ method: "POST", body: JSON.stringify({ action: "password", password: "New-example-password-123" }) }))
 })
+
+
+it("confirms account deletion and hides the archived account", async () => {
+  const teacher = { ...entry, id: "teacher-id", role: "TEACHER" }
+  const result = (row: typeof teacher) => ({ ok: true, status: 200, json: async () => ({ results: [row], page: 1, has_next: false, creation_enabled: true }) })
+  const deleted = { ...teacher, statut: "DESACTIVE", identity_linked: false }
+  mockFetch.mockResolvedValueOnce(result(teacher))
+  mockFetch.mockResolvedValueOnce({ ok: true, status: 200, json: async () => deleted })
+  mockFetch.mockResolvedValue(result(deleted))
+  show()
+  fireEvent.click(await screen.findByRole("button", { name: "Supprimer le compte" }))
+  expect(mockFetch).toHaveBeenCalledTimes(1)
+  fireEvent.click(screen.getByRole("button", { name: "Confirmer" }))
+  await screen.findByText("Compte supprimé. Historique conservé.")
+  expect(mockFetch).toHaveBeenCalledWith(expect.stringContaining("/teacher-id/"), expect.objectContaining({ method: "POST", body: JSON.stringify({ action: "delete" }) }))
+  await waitFor(() => expect(screen.queryByRole("cell", { name: teacher.email })).not.toBeInTheDocument())
+  expect(screen.queryByText("Supprimé", { exact: false, selector: "td" })).not.toBeInTheDocument()
+  expect(screen.queryByRole("button", { name: "Réactiver" })).not.toBeInTheDocument()
+})

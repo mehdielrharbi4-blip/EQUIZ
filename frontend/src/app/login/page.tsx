@@ -1,11 +1,12 @@
 "use client"
 
-import { Suspense, useState } from "react"
+import { Suspense, useEffect, useState } from "react"
 import { useAuth } from "@/lib/context/AuthProvider"
 import { useLanguage, useLocale } from "@/lib/context/LanguageProvider"
 import { useTheme } from "@/lib/context/ThemeProvider"
 import { getTranslation, TranslationKey } from "@/lib/i18n/translations"
-import { useRouter, useSearchParams } from "next/navigation"
+import { useSearchParams } from "next/navigation"
+import { replaceSessionPage } from "@/lib/context/session-navigation"
 import { useCallback } from "react"
 import { PreferenceControls } from "@/lib/context/PreferenceControls"
 
@@ -21,7 +22,6 @@ function LoginForm() {
   const { signIn, loading: authLoading, error: authError } = useAuth()
   const { direction } = useLanguage()
   const { resolvedTheme } = useTheme()
-  const router = useRouter()
   const searchParams = useSearchParams()
   const localeHook = useLocale()
 
@@ -38,6 +38,16 @@ function LoginForm() {
     (key: TranslationKey) => getTranslation(localeHook, key),
     [localeHook]
   )
+
+  useEffect(() => {
+    const onPageShow = (event: PageTransitionEvent) => {
+      if (event.persisted) {
+        setEmail(""); setPassword(""); setIsLoading(false); setError(null); setShowPassword(false)
+      }
+    }
+    window.addEventListener("pageshow", onPageShow)
+    return () => window.removeEventListener("pageshow", onPageShow)
+  }, [])
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -61,11 +71,12 @@ function LoginForm() {
       }
 
       // Fixed internal destination; the server chooses the actual role.
-      router.push("/")
-      router.refresh()
+      setEmail(""); setPassword(""); setShowPassword(false)
+      replaceSessionPage("/")
     } catch (err) {
       console.error("Sign in error:", err)
       setError(t("auth.network_error"))
+    } finally {
       setIsLoading(false)
     }
   }

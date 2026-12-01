@@ -24,11 +24,16 @@ describe("Browser preferences", () => {
   })
   it("changes language and RTL in the actual document", () => {
     show()
-    fireEvent.change(screen.getByRole("combobox"), { target: { value: "ar" } })
+    fireEvent.click(screen.getByRole("button", { name: "Sélectionner la langue" }))
+    expect(document.documentElement).toHaveAttribute("lang", "en")
+    fireEvent.click(screen.getByRole("button", { name: "Select language" }))
     expect(document.documentElement).toHaveAttribute("lang", "ar")
     expect(document.documentElement).toHaveAttribute("dir", "rtl")
     expect(localStorage.getItem("equiz_lang")).toBe("ar")
     expect(screen.getByText("طالب | unknown.key")).toBeInTheDocument()
+    fireEvent.click(screen.getByRole("button", { name: "اختر اللغة" }))
+    expect(document.documentElement).toHaveAttribute("lang", "fr")
+    expect(document.documentElement).toHaveAttribute("dir", "ltr")
   })
   it("loads stored language and theme without fake defaults", () => {
     localStorage.setItem("equiz_lang", "en")

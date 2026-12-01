@@ -4,6 +4,7 @@ import { redirect } from "next/navigation"
 import { getUserMe } from "./django"
 import { decideAccess, type Role } from "./server-auth-core"
 import { ProtectedClient } from "@/lib/context/ProtectedClient"
+import { SessionLoading } from "@/lib/context/SessionLoading"
 
 export function AccessFailure({ kind }: { kind: "denied" | "unavailable" }) {
   return <main className="p-8" role="alert">
@@ -13,7 +14,7 @@ export function AccessFailure({ kind }: { kind: "denied" | "unavailable" }) {
   </main>
 }
 
-export function AuthLoading() { return <p role="status">Vérification de la session…</p> }
+export function AuthLoading() { return <SessionLoading /> }
 
 export async function ProtectedContent({ role, children }: { role: Role; children: ReactNode }) {
   const result = await getUserMe()

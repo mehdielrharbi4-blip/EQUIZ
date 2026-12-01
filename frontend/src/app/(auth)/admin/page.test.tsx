@@ -26,12 +26,12 @@ describe("Admin dashboard", () => {
     expect(screen.getByRole("heading", { name: "Espace administrateur" })).toBeInTheDocument()
     expect(screen.getByText("Test Example")).toBeInTheDocument()
   })
-  it("lists available account and cohort management and two planned features", () => {
+  it("lists available account, cohort and module management and one planned feature", () => {
     show()
     for (const label of ["Gestion des utilisateurs", "Gestion des promotions", "Administration des modules", "Sécurité et audit"]) {
       expect(screen.getByRole("heading", { name: label })).toBeInTheDocument()
     }
-    expect(screen.getAllByText("Non disponible à cette étape")).toHaveLength(2)
+    expect(screen.getAllByText("Non disponible à cette étape")).toHaveLength(1)
     expect(screen.queryByRole("link")).not.toBeInTheDocument()
   })
   it("does not show misleading metrics or forbidden functions", () => {
@@ -39,6 +39,13 @@ describe("Admin dashboard", () => {
     for (const label of ["Gestion des quiz", "Quiz publiés", "1,234", "Générer un quiz"]) {
       expect(screen.queryByText(label)).not.toBeInTheDocument()
     }
+  })
+  it("keeps logout visible in sections and returns home from the logo", () => {
+    show()
+    fireEvent.click(screen.getAllByRole("button", { name: "Gestion des utilisateurs" })[0])
+    expect(screen.getByRole("button", { name: "Déconnexion" })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole("button", { name: "E-QUIZ" }))
+    expect(screen.getByRole("heading", { name: "Administration des modules" })).toBeInTheDocument()
   })
   it("uses a POST logout form", () => {
     show()

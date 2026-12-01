@@ -220,3 +220,16 @@ from config.cors_settings import configure_cors as _configure_cors
 
 _configure_cors(globals())
 del _configure_cors
+
+# E-QUIZ REAL ACCOUNT PROVISIONING
+# Privileged credentials remain server-side only.
+
+EQUIZ_SUPABASE_SECRET_KEY = os.environ.get(
+    "EQUIZ_SUPABASE_SECRET_KEY", ""
+)
+
+EQUIZ_CREATION_ENABLED = (
+    os.environ.get("EQUIZ_CREATION_ENABLED", "").lower() == "true"
+    and SUPABASE_URL == "https://iltbddstadjeokiglvyw.supabase.co"
+    and EQUIZ_SUPABASE_SECRET_KEY.startswith("sb_secret_")
+)
