@@ -33,7 +33,7 @@ jest.mock("next/server", () => {
 
 const profile: UserMeResponse = {
   id: "22222222-2222-4222-8222-222222222222", nom: "Test", prenom: "User", email: "test@example.com",
-  role: "STUDENT", statut: "ACTIF", langue_interface: "FR", theme_interface: "CLAIR", aal: "aal1", mfa_required: false,
+  role: "STUDENT", statut: "ACTIF", langue_interface: "FR", theme_interface: "CLAIR", aal: "aal1",
 }
 function request(origin = "http://localhost:3000", fetchSite = "same-origin"): NextRequest {
   return { url: "http://localhost:3000/logout", nextUrl: { origin: "http://localhost:3000" },
@@ -57,9 +57,11 @@ describe("protected server content", () => {
   it("redirects a wrong role before returning private content", async () => {
     await expect(ProtectedContent({ role: "ADMIN", children: <p>private</p> })).rejects.toThrow("REDIRECT:/student")
   })
-  it("requires MFA before rendering ADMIN", async () => {
-    mockGetUserMe.mockResolvedValueOnce({ kind: "authenticated", profile: { ...profile, role: "ADMIN", mfa_required: true } })
-    await expect(ProtectedContent({ role: "ADMIN", children: <p>private</p> })).rejects.toThrow("REDIRECT:/mfa")
+  it("allows ADMIN after a valid password session", async () => {
+    mockGetUserMe.mockResolvedValueOnce({ kind: "authenticated", profile: { ...profile, role: "ADMIN" } })
+    const element = await ProtectedContent({ role: "ADMIN", children: <p>private</p> })
+    expect(element.type).toBe(ProtectedClient)
+    expect(element.props).toMatchObject({ role: "ADMIN", profileId: profile.id })
   })
   it.each(["denied", "unavailable"] as const)("renders only a failure view on %s", async kind => {
     mockGetUserMe.mockResolvedValueOnce({ kind })

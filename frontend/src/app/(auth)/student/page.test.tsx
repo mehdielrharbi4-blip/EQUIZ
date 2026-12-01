@@ -8,7 +8,7 @@ import type { UserMeResponse } from "@/lib/api/auth-contract"
 const profile: UserMeResponse = {
   id: "22222222-2222-4222-8222-222222222222", nom: "Example", prenom: "Test", email: "test@example.com",
   role: "STUDENT", statut: "ACTIF", langue_interface: "FR", theme_interface: "CLAIR",
-  aal: "aal1", mfa_required: false,
+  aal: "aal1",
 }
 const mockUseAuth = jest.fn<{ user: UserMeResponse | null; loading: boolean }, []>()
 jest.mock("@/lib/context/AuthProvider", () => ({ useAuth: () => mockUseAuth() }))

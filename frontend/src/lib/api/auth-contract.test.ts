@@ -11,19 +11,19 @@ const profile: UserMeResponse = {
   langue_interface: "FR",
   theme_interface: "CLAIR",
   aal: "aal1",
-  mfa_required: false,
+
 }
 
 describe("E-QUIZ auth contract", () => {
   it.each([
-    ["ADMIN", "aal1", true],
-    ["ADMIN", "aal2", false],
-    ["TEACHER", "aal1", false],
-    ["TEACHER", "aal2", false],
-    ["STUDENT", "aal1", false],
-    ["STUDENT", "aal2", false],
-  ])("accepts %s / %s / MFA %s", (role, aal, mfa_required) => {
-    expect(isUserMeResponse({ ...profile, role, aal, mfa_required })).toBe(true)
+    ["ADMIN", "aal1"],
+    ["ADMIN", "aal2"],
+    ["TEACHER", "aal1"],
+    ["TEACHER", "aal2"],
+    ["STUDENT", "aal1"],
+    ["STUDENT", "aal2"],
+  ])("accepts %s / %s", (role, aal) => {
+    expect(isUserMeResponse({ ...profile, role, aal })).toBe(true)
   })
 
   it("accepts Arabic and dark theme preferences", () => {
@@ -42,8 +42,8 @@ describe("E-QUIZ auth contract", () => {
     ["unknown language", { ...profile, langue_interface: "XX" }],
     ["unknown theme", { ...profile, theme_interface: "dark" }],
     ["invalid AAL", { ...profile, aal: "aal3" }],
-    ["inconsistent flag", { ...profile, role: "ADMIN", mfa_required: false }],
-    ["non-boolean flag", { ...profile, mfa_required: "false" }],
+    ["legacy MFA flag", { ...profile, mfa_required: false }],
+    ["missing AAL", { ...profile, aal: undefined }],
     ["extra field", { ...profile, username: "technical" }],
   ])("rejects %s", (_label, input) => {
     expect(isUserMeResponse(input)).toBe(false)

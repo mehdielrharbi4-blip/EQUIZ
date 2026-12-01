@@ -81,7 +81,7 @@ const mockProfile: UserMeResponse = {
   langue_interface: "FR",
   theme_interface: "CLAIR",
   aal: "aal1",
-  mfa_required: false,
+
 }
 
 type SignInResult =
@@ -135,7 +135,6 @@ function profileResponse(
   overrides: Partial<UserMeResponse> = {}
 ) {
   const profile = { ...mockProfile, ...overrides }
-  profile.mfa_required = profile.role === "ADMIN" && profile.aal === "aal1"
 
   return {
     ok: true,
@@ -571,8 +570,8 @@ describe("AuthProvider", () => {
       ["empty profile", {}],
       ["translated role", { ...mockProfile, role: "Étudiant" }],
       ["inactive profile", { ...mockProfile, statut: "DESACTIVE" }],
-      ["invalid MFA level", { ...mockProfile, aal: "unknown" }],
-      ["inconsistent MFA flag", { ...mockProfile, role: "ADMIN", mfa_required: false }],
+      ["invalid assurance claim", { ...mockProfile, aal: "unknown" }],
+      ["legacy MFA flag", { ...mockProfile, mfa_required: false }],
       ["unexpected technical field", { ...mockProfile, session_id: "unexpected" }],
     ])("rejects HTTP 200 with %s", async (_label, body) => {
       mockSupabase.auth.signInWithPassword.mockResolvedValue(successfulLogin)
@@ -787,8 +786,6 @@ describe("AuthProvider", () => {
       expect(result.current.isStudent)
         .toBe(false)
 
-      expect(result.current.requiresMFA)
-        .toBe(false)
     })
 
     it("detects student role", async () => {
@@ -810,11 +807,9 @@ describe("AuthProvider", () => {
       expect(result.current.isTeacher)
         .toBe(false)
 
-      expect(result.current.requiresMFA)
-        .toBe(false)
     })
 
-    it("detects MFA requirement for AAL1 admin", async () => {
+    it("accepts AAL1 admin", async () => {
       configureSession({
         role: "ADMIN",
         aal: "aal1",
@@ -826,15 +821,13 @@ describe("AuthProvider", () => {
         expect(result.current.isAdmin)
           .toBe(true)
 
-        expect(result.current.requiresMFA)
-          .toBe(true)
       })
 
       expect(result.current.user?.aal)
         .toBe("aal1")
     })
 
-    it("does not require MFA for AAL2 admin", async () => {
+    it("accepts AAL2 admin", async () => {
       configureSession({
         role: "ADMIN",
         aal: "aal2",
@@ -850,8 +843,6 @@ describe("AuthProvider", () => {
       expect(result.current.user?.aal)
         .toBe("aal2")
 
-      expect(result.current.requiresMFA)
-        .toBe(false)
     })
   })
 

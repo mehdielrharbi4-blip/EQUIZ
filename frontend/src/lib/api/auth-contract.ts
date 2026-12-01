@@ -9,12 +9,11 @@ export interface UserMeResponse {
   langue_interface: "FR" | "EN" | "AR"
   theme_interface: "CLAIR" | "SOMBRE"
   aal: "aal1" | "aal2"
-  mfa_required: boolean
 }
 
 const fields = [
   "id", "nom", "prenom", "email", "role", "statut",
-  "langue_interface", "theme_interface", "aal", "mfa_required",
+  "langue_interface", "theme_interface", "aal",
 ] as const
 
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
@@ -42,8 +41,6 @@ export function isUserMeResponse(value: unknown): value is UserMeResponse {
     p.statut === "ACTIF" &&
     (p.langue_interface === "FR" || p.langue_interface === "EN" || p.langue_interface === "AR") &&
     (p.theme_interface === "CLAIR" || p.theme_interface === "SOMBRE") &&
-    (p.aal === "aal1" || p.aal === "aal2") &&
-    typeof p.mfa_required === "boolean" &&
-    p.mfa_required === (p.role === "ADMIN" && p.aal === "aal1")
+    (p.aal === "aal1" || p.aal === "aal2")
   )
 }

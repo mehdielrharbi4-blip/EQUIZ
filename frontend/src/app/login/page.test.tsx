@@ -148,7 +148,7 @@ const mockProfile = {
   langue_interface: "FR",
   theme_interface: "CLAIR",
   aal: "aal1",
-  mfa_required: false,
+
 }
 
 const mockFetchResponse = {
@@ -274,14 +274,12 @@ describe("Login Page", () => {
     )
   })
 
-  it("marks the unavailable remember me setting as disabled", async () => {
+  it("keeps login limited to credentials without recovery or inactive remember controls", async () => {
     await renderLogin()
-
-    expect(
-      screen.getByRole("checkbox", {
-        name: /se souvenir/i,
-      })
-    ).toBeDisabled()
+    expect(screen.queryByText(/mot de passe oublié/i)).not.toBeInTheDocument()
+    expect(screen.queryByRole("checkbox", { name: /se souvenir/i })).not.toBeInTheDocument()
+    expect(screen.queryByRole("link", { name: /mot de passe oublié/i })).not.toBeInTheDocument()
+    expect(screen.queryByRole("button", { name: /mot de passe oublié/i })).not.toBeInTheDocument()
   })
 
   it("calls signInWithPassword on form submit", async () => {

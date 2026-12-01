@@ -60,7 +60,7 @@ function LoginForm() {
         return
       }
 
-      // Fixed internal destination; the server chooses the actual role and MFA route.
+      // Fixed internal destination; the server chooses the actual role.
       router.push("/")
       router.refresh()
     } catch (err) {
@@ -78,43 +78,24 @@ function LoginForm() {
   }
 
   return (
-    <div
-      className="min-h-screen flex items-center justify-center p-4"
-      dir={direction}
-      data-theme={resolvedTheme}
-    >
-      <div className="w-full max-w-md">
-        {/* Logo/Brand */}
-        <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100">
-            E-QUIZ
-          </h1>
-          <p className="text-gray-600 dark:text-gray-400 mt-2">
-            {t("auth.sign_in")}
-          </p>
+    <main className="eq-login" dir={direction} data-theme={resolvedTheme}>
+      <aside className="eq-brand">
+        <div>
+          <h1 className="eq-brand-logo">E-QUIZ</h1>
+          <p>{localeHook === "ar" ? "منصة التقييم الذكي — EMINES / UM6P" : localeHook === "en" ? "Intelligent Assessment Platform — EMINES / UM6P" : "Plateforme d’Évaluation Intelligente — EMINES / UM6P"}</p>
         </div>
-
-        <div className="mb-6"><PreferenceControls /></div>
-        {/* Role Selection Tabs */}
-        <div className="mb-6" role="tablist" aria-label={t("ui.role_select")}>
-          <div className="flex rounded-lg bg-gray-100 dark:bg-gray-800 p-1">
-            {roleOptions.map((role) => (
-              <button
-                key={role.value}
-                role="tab"
-                aria-selected={selectedRole === role.value}
-                onClick={() => handleRoleChange(role.value)}
-                className={`flex-1 py-2 px-4 rounded-md text-sm font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900 ${
-                  selectedRole === role.value
-                    ? "bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 shadow-sm"
-                    : "text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100"
-                }`}
-              >
-                {t(role.labelKey)}
-              </button>
-            ))}
+        <p className="eq-brand-bottom">{localeHook === "ar" ? "تقييم قائم حصرياً على الدروس المودعة." : localeHook === "en" ? "Assessment based exclusively on uploaded course content." : "Évaluation formative et sommative générée exclusivement à partir des cours déposés."}</p>
+      </aside>
+      <section className="eq-auth-main">
+        <div className="eq-auth-card">
+          <header className="eq-auth-title">
+            <h2>{t("auth.sign_in")}</h2>
+            <p>{localeHook === "ar" ? "اختر مسارك للوصول إلى المنصة" : localeHook === "en" ? "Choose your portal to access the platform" : "Sélectionnez votre espace d’accès"}</p>
+          </header>
+          <div className="eq-tabs" role="tablist" aria-label={t("ui.role_select")}>
+            {roleOptions.map(role => <button type="button" key={role.value} role="tab" aria-selected={selectedRole === role.value} onClick={() => handleRoleChange(role.value)} className="eq-tab">{t(role.labelKey)}</button>)}
           </div>
-        </div>
+          <div className="eq-controls"><PreferenceControls /></div>
 
         {/* Login Form */}
         <form onSubmit={handleSubmit} className="space-y-4" noValidate>
@@ -163,7 +144,6 @@ function LoginForm() {
               >
                 {t("auth.password")}
               </label>
-              <span className="text-sm text-muted-foreground">{t("auth.forgot_password")} — {t("ui.not_ready")}</span>
             </div>
             <div className="relative">
               <input
@@ -230,28 +210,11 @@ function LoginForm() {
             </span>
           </div>
 
-          {/* Remember Me */}
-          <div className="flex items-center">
-            <input
-              id="remember"
-              name="remember"
-              type="checkbox"
-              className="w-4 h-4 text-blue-600 bg-gray-100 dark:bg-gray-800 border-gray-300 dark:border-gray-600 rounded focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900"
-              disabled
-            />
-            <label
-              htmlFor="remember"
-              className="ms-2 text-sm text-gray-600 dark:text-gray-400 cursor-pointer"
-            >
-              {t("auth.remember_me")} — {t("ui.not_ready")}
-            </label>
-          </div>
-
           {/* Submit Button */}
           <button
             type="submit"
             disabled={isLoading || authLoading}
-            className="w-full py-3 px-4 rounded-lg bg-blue-600 text-white font-medium text-base hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2"
+            className="eq-submit disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
           >
             {isLoading || authLoading ? (
               <>
@@ -288,8 +251,9 @@ function LoginForm() {
         <div className="mt-6 text-center text-sm text-gray-600 dark:text-gray-400">
           <p>{t("ui.login_footer")}</p>
         </div>
-      </div>
-    </div>
+        </div>
+      </section>
+    </main>
   )
 }
 

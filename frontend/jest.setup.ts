@@ -52,11 +52,6 @@ jest.mock("@supabase/ssr", () => ({
       onAuthStateChange: jest.fn().mockReturnValue({ data: { subscription: { unsubscribe: jest.fn() } } }),
       signInWithPassword: jest.fn(async () => ({ data: { user: null, session: null }, error: null })),
       signOut: jest.fn(async () => ({ error: null })),
-      mfa: {
-        listFactors: jest.fn(async () => ({ data: { all: [] }, error: null })),
-        challenge: jest.fn(async () => ({ data: { id: "test" }, error: null })),
-        verify: jest.fn(async () => ({ error: null })),
-      },
     },
   })),
   createServerClient: jest.fn(() => ({
@@ -75,11 +70,6 @@ jest.mock("@supabase/supabase-js", () => ({
       onAuthStateChange: jest.fn().mockReturnValue({ data: { subscription: { unsubscribe: jest.fn() } } }),
       signInWithPassword: jest.fn(async () => ({ data: { user: null, session: null }, error: null })),
       signOut: jest.fn(async () => ({ error: null })),
-      mfa: {
-        listFactors: jest.fn(async () => ({ data: { all: [] }, error: null })),
-        challenge: jest.fn(async () => ({ data: { id: "test" }, error: null })),
-        verify: jest.fn(async () => ({ error: null })),
-      },
     },
     // For any direct usage of supabase from supabase-js
     from: jest.fn().mockReturnThis(),
@@ -107,7 +97,7 @@ const mockFetchResponse = {
     langue_interface: "FR",
     theme_interface: "CLAIR",
     aal: "aal1",
-    mfa_required: false,
+
   }),
 }
 global.fetch = jest.fn(() => Promise.resolve(mockFetchResponse)) as unknown as typeof global.fetch

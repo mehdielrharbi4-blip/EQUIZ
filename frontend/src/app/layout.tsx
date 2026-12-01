@@ -1,14 +1,12 @@
 import type { Metadata, Viewport } from "next"
-import { Geist, Geist_Mono } from "next/font/google"
+import { Inter, Noto_Sans_Arabic, Geist_Mono } from "next/font/google"
 import "./globals.css"
 import { ThemeProvider } from "@/lib/context/ThemeProvider"
 import { LanguageProvider } from "@/lib/context/LanguageProvider"
 import { AuthProvider } from "@/lib/context/AuthProvider"
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-})
+const inter = Inter({ variable: "--font-equiz-inter", subsets: ["latin"], display: "swap" })
+const arabic = Noto_Sans_Arabic({ variable: "--font-equiz-arabic", subsets: ["arabic"], display: "swap" })
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
@@ -43,14 +41,14 @@ export default function RootLayout({ children }: LayoutProps) {
   return (
     <html
       lang="fr"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${inter.variable} ${arabic.variable} ${geistMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       </head>
-      <body className="min-h-full flex flex-col bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100">
+      <body className="min-h-full flex flex-col">
         <ThemeProvider>
           <LanguageProvider>
             <AuthProvider>

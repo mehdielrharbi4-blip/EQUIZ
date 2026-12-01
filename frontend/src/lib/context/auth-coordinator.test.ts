@@ -17,10 +17,10 @@ const renewed = session("token-renewed")
 const profile: UserMeResponse = {
   id: "22222222-2222-4222-8222-222222222222", nom: "Initial", prenom: "Test",
   email: "test@example.com", role: "STUDENT", statut: "ACTIF",
-  langue_interface: "FR", theme_interface: "CLAIR", aal: "aal1", mfa_required: false,
+  langue_interface: "FR", theme_interface: "CLAIR", aal: "aal1",
 }
-const admin1: UserMeResponse = { ...profile, role: "ADMIN", mfa_required: true }
-const admin2: UserMeResponse = { ...admin1, aal: "aal2", mfa_required: false }
+const admin1: UserMeResponse = { ...profile, role: "ADMIN" }
+const admin2: UserMeResponse = { ...admin1, aal: "aal2" }
 const loginSuccess = (s: Session) => ({ data: { user: s.user, session: s }, error: null })
 const sessionResult = (s: Session | null) => ({ data: { session: s }, error: null })
 function deferred<T>() {
@@ -159,12 +159,12 @@ describe("AuthCoordinator concurrency", () => {
     expect(h.state.error === null).toBe(false)
   })
 
-  it("reconfirms the AAL2 profile after MFA_CHALLENGE_VERIFIED", async () => {
+  it("reconfirms the profile after a token renewal", async () => {
     const h = harness()
     h.setLoad(async token => token === a.access_token ? admin1 : admin2)
     await h.start(a)
-    expect(h.state.user?.mfa_required).toBe(true)
-    h.emit("MFA_CHALLENGE_VERIFIED", renewed)
+    expect(h.state.user?.role).toBe("ADMIN")
+    h.emit("TOKEN_REFRESHED", renewed)
     expect(h.state.user).toBeNull()
     await flush()
     expect(h.state.user?.aal).toBe("aal2")
@@ -296,13 +296,13 @@ describe("AuthCoordinator concurrency", () => {
     expect(h.state.loading).toBe(false)
   })
 
-  it("reuses the matching MFA event while an explicit session read is pending", async () => {
+  it("reuses the matching renewal event while an explicit session read is pending", async () => {
     const h = harness(), read = deferred<ReturnType<typeof sessionResult>>()
     h.setLoad(async token => token === a.access_token ? admin1 : admin2)
     await h.start(a)
     h.setRead(() => read.promise)
     const refreshing = h.coordinator.refreshUser()
-    h.emit("MFA_CHALLENGE_VERIFIED", renewed); await flush()
+    h.emit("TOKEN_REFRESHED", renewed); await flush()
     read.resolve(sessionResult(renewed))
     expect((await refreshing)?.aal).toBe("aal2")
     expect(h.calls.map(c => c.token)).toEqual([a.access_token, renewed.access_token])

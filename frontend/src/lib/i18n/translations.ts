@@ -21,17 +21,9 @@ export type TranslationKey =
   | "auth.secure_sign_in"
   | "auth.email"
   | "auth.password"
-  | "auth.remember_me"
-  | "auth.forgot_password"
   | "auth.signing_in"
   | "auth.invalid_credentials"
   | "auth.account_locked"
-  | "auth.mfa_required"
-  | "auth.mfa_pending"
-  | "auth.mfa_verify"
-  | "auth.mfa_code"
-  | "auth.mfa_submit"
-  | "auth.mfa_backup_codes"
   | "auth.logout"
   | "auth.logging_out"
   | "auth.session_expired"
@@ -80,16 +72,6 @@ export type TranslationKey =
   | "error.server_error"
   | "error.network_error"
   | "error.unknown"
-  // MFA
-  | "mfa.enable"
-  | "mfa.disable"
-  | "mfa.setup"
-  | "mfa.verify"
-  | "mfa.backup_codes"
-  | "mfa.backup_codes_saved"
-  | "mfa.authenticator_app"
-  | "mfa.sms"
-  | "mfa.email"
   // Profile
   | "profile.title"
   | "profile.personal_info"
@@ -129,7 +111,6 @@ export type TranslationKey =
   | "ui.student_generate"
   | "ui.student_corrections"
   | "ui.student_progress"
-  | "ui.mfa_verified"
   | "ui.local_preferences"
 
 const translations: Record<Locale, Record<TranslationKey, string>> = {
@@ -160,24 +141,15 @@ const translations: Record<Locale, Record<TranslationKey, string>> = {
     "ui.student_generate": "Générer un quiz",
     "ui.student_corrections": "Mes corrections",
     "ui.student_progress": "Ma progression",
-    "ui.mfa_verified": "MFA vérifié (AAL2)",
     "ui.local_preferences": "Préférences de ce navigateur",
     // Auth
     "auth.sign_in": "Connexion à E-QUIZ",
     "auth.secure_sign_in": "Se connecter →",
     "auth.email": "Email institutionnel",
     "auth.password": "Mot de passe",
-    "auth.remember_me": "Se souvenir de moi",
-    "auth.forgot_password": "Mot de passe oublié ?",
     "auth.signing_in": "Connexion en cours...",
     "auth.invalid_credentials": "Identifiants incorrects. Veuillez réessayer.",
     "auth.account_locked": "Compte temporairement verrouillé suite à plusieurs échecs. Veuillez réinitialiser votre mot de passe.",
-    "auth.mfa_required": "Authentification à deux facteurs requise",
-    "auth.mfa_pending": "En attente de validation MFA...",
-    "auth.mfa_verify": "Vérification MFA",
-    "auth.mfa_code": "Code de vérification",
-    "auth.mfa_submit": "Valider",
-    "auth.mfa_backup_codes": "Codes de secours",
     "auth.logout": "Déconnexion",
     "auth.logging_out": "Déconnexion en cours...",
     "auth.session_expired": "Votre session a expiré. Veuillez vous reconnecter.",
@@ -226,16 +198,6 @@ const translations: Record<Locale, Record<TranslationKey, string>> = {
     "error.server_error": "Erreur serveur",
     "error.network_error": "Erreur réseau",
     "error.unknown": "Erreur inconnue",
-    // MFA
-    "mfa.enable": "Activer MFA",
-    "mfa.disable": "Désactiver MFA",
-    "mfa.setup": "Configurer MFA",
-    "mfa.verify": "Vérifier MFA",
-    "mfa.backup_codes": "Codes de secours",
-    "mfa.backup_codes_saved": "Codes de secours enregistrés",
-    "mfa.authenticator_app": "Application d'authentification",
-    "mfa.sms": "SMS",
-    "mfa.email": "Email",
     // Profile
     "profile.title": "Mon profil",
     "profile.personal_info": "Informations personnelles",
@@ -276,24 +238,15 @@ const translations: Record<Locale, Record<TranslationKey, string>> = {
     "ui.student_generate": "Generate a quiz",
     "ui.student_corrections": "My corrections",
     "ui.student_progress": "My progress",
-    "ui.mfa_verified": "MFA verified (AAL2)",
     "ui.local_preferences": "Browser preferences",
     // Auth
     "auth.sign_in": "Sign in to E-QUIZ",
     "auth.secure_sign_in": "Secure Sign In →",
     "auth.email": "Institutional Email",
     "auth.password": "Password",
-    "auth.remember_me": "Remember me",
-    "auth.forgot_password": "Forgot password?",
     "auth.signing_in": "Signing in...",
     "auth.invalid_credentials": "Invalid credentials. Please try again.",
     "auth.account_locked": "Account temporarily locked due to multiple failed attempts. Please reset your password.",
-    "auth.mfa_required": "Two-factor authentication required",
-    "auth.mfa_pending": "Waiting for MFA validation...",
-    "auth.mfa_verify": "MFA Verification",
-    "auth.mfa_code": "Verification code",
-    "auth.mfa_submit": "Verify",
-    "auth.mfa_backup_codes": "Backup codes",
     "auth.logout": "Logout",
     "auth.logging_out": "Logging out...",
     "auth.session_expired": "Your session has expired. Please sign in again.",
@@ -342,16 +295,6 @@ const translations: Record<Locale, Record<TranslationKey, string>> = {
     "error.server_error": "Server error",
     "error.network_error": "Network error",
     "error.unknown": "Unknown error",
-    // MFA
-    "mfa.enable": "Enable MFA",
-    "mfa.disable": "Disable MFA",
-    "mfa.setup": "Setup MFA",
-    "mfa.verify": "Verify MFA",
-    "mfa.backup_codes": "Backup codes",
-    "mfa.backup_codes_saved": "Backup codes saved",
-    "mfa.authenticator_app": "Authenticator app",
-    "mfa.sms": "SMS",
-    "mfa.email": "Email",
     // Profile
     "profile.title": "My Profile",
     "profile.personal_info": "Personal Information",
@@ -392,24 +335,15 @@ const translations: Record<Locale, Record<TranslationKey, string>> = {
     "ui.student_generate": "إنشاء اختبار",
     "ui.student_corrections": "تصحيحاتي",
     "ui.student_progress": "تقدمي",
-    "ui.mfa_verified": "تم التحقق من المصادقة (AAL2)",
     "ui.local_preferences": "تفضيلات هذا المتصفح",
     // Auth
     "auth.sign_in": "تسجيل الدخول إلى E-QUIZ",
     "auth.secure_sign_in": "دخول آمن →",
     "auth.email": "البريد الإلكتروني المؤسساتي",
     "auth.password": "كلمة المرور",
-    "auth.remember_me": "تذكرني",
-    "auth.forgot_password": "نسيت كلمة المرور؟",
     "auth.signing_in": "جاري تسجيل الدخول...",
     "auth.invalid_credentials": "بيانات اعتماد غير صحيحة. يرجى المحاولة مرة أخرى.",
     "auth.account_locked": "تم قفل الحساب مؤقتاً بسبب عدة محاولات فاشلة. يرجى إعادة تعيين كلمة المرور.",
-    "auth.mfa_required": "مطلوب مصادقة ثنائية العوامل",
-    "auth.mfa_pending": "في انتظار التحقق من MFA...",
-    "auth.mfa_verify": "التحقق من MFA",
-    "auth.mfa_code": "رمز التحقق",
-    "auth.mfa_submit": "تحقق",
-    "auth.mfa_backup_codes": "رموز احتياطية",
     "auth.logout": "تسجيل الخروج",
     "auth.logging_out": "جاري تسجيل الخروج...",
     "auth.session_expired": "انتهت صلاحية جلستك. يرجى تسجيل الدخول مرة أخرى.",
@@ -458,16 +392,6 @@ const translations: Record<Locale, Record<TranslationKey, string>> = {
     "error.server_error": "خطأ في الخادم",
     "error.network_error": "خطأ في الشبكة",
     "error.unknown": "خطأ غير معروف",
-    // MFA
-    "mfa.enable": "تفعيل MFA",
-    "mfa.disable": "تعطيل MFA",
-    "mfa.setup": "إعداد MFA",
-    "mfa.verify": "التحقق من MFA",
-    "mfa.backup_codes": "رموز احتياطية",
-    "mfa.backup_codes_saved": "تم حفظ الرموز الاحتياطية",
-    "mfa.authenticator_app": "تطبيق المصادقة",
-    "mfa.sms": "رسائل نصية",
-    "mfa.email": "بريد إلكتروني",
     // Profile
     "profile.title": "ملفي الشخصي",
     "profile.personal_info": "معلومات شخصية",

@@ -46,15 +46,12 @@ export async function readVerifiedProfile(
 }
 
 export type Role = UserMeResponse["role"]
-export type AccessDecision = { kind: "allow" } | { kind: "redirect"; path: "/login" | "/mfa" | "/admin" | "/teacher" | "/student" } | { kind: "unavailable" | "denied" }
+export type AccessDecision = { kind: "allow" } | { kind: "redirect"; path: "/login" | "/admin" | "/teacher" | "/student" } | { kind: "unavailable" | "denied" }
 
 export function decideAccess(result: AuthResult, requiredRole?: Role): AccessDecision {
   if (result.kind === "anonymous") return { kind: "redirect", path: "/login" }
   if (result.kind !== "authenticated") return { kind: result.kind }
   const { profile } = result
-  if (profile.role === "ADMIN" && (profile.aal !== "aal2" || profile.mfa_required)) {
-    return { kind: "redirect", path: "/mfa" }
-  }
   if (requiredRole === profile.role) return { kind: "allow" }
   const path = profile.role === "ADMIN" ? "/admin" : profile.role === "TEACHER" ? "/teacher" : "/student"
   return { kind: "redirect", path }

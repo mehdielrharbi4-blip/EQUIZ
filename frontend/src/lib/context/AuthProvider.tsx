@@ -18,7 +18,6 @@ interface AuthContextType extends AuthState {
   isAdmin: boolean
   isTeacher: boolean
   isStudent: boolean
-  requiresMFA: boolean
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined)
@@ -55,7 +54,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       isAdmin: user?.role === "ADMIN",
       isTeacher: user?.role === "TEACHER",
       isStudent: user?.role === "STUDENT",
-      requiresMFA: user?.mfa_required === true,
     }}>
       {children}
     </AuthContext.Provider>

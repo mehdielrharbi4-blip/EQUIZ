@@ -20,13 +20,12 @@ class UserMeSerializer(serializers.ModelSerializer):
     langue_interface = serializers.ChoiceField(choices=User.Langue.choices, read_only=True)
     theme_interface = serializers.ChoiceField(choices=User.Theme.choices, read_only=True)
     aal = serializers.SerializerMethodField()
-    mfa_required = serializers.SerializerMethodField()
 
     class Meta:
         model = User
         fields = (
             "id", "nom", "prenom", "email", "role", "statut",
-            "langue_interface", "theme_interface", "aal", "mfa_required",
+            "langue_interface", "theme_interface", "aal",
         )
         read_only_fields = fields
 
@@ -41,8 +40,6 @@ class UserMeSerializer(serializers.ModelSerializer):
             )
         return aal
 
-    def get_mfa_required(self, instance):
-        return instance.role == User.Role.ADMIN and self.get_aal(instance) != "aal2"
 
 
 class AuthErrorResponseSerializer(serializers.Serializer):

@@ -5,7 +5,7 @@ Ce module contient les tests couvrant :
 - JWKSClient : cache TTL, rafraîchissement, clés multiples, timeout
 - verify_supabase_jwt : signature ES256, claims obligatoires, rejets (exp, iss, aud, alg, anon, service_role)
 - SupabaseJWTAuthentication : header Bearer, mapping sub->User, utilisateur inactif/absent, erreurs JWKS
-- Permissions : rôle ADMIN/TEACHER/STUDENT, AAL2 pour ADMIN, composition
+- Permissions : rôle ADMIN/TEACHER/STUDENT, composition des rôles
 - Endpoint /api/auth/me/ : 200 OK, 401, 503
 - Configuration DRF : classes par défaut, UNAUTHENTICATED_USER=None
 """
@@ -42,7 +42,6 @@ from .permissions import (
     IsTeacherUser,
     IsStudentUser,
     IsAdminOrTeacher,
-    RequireAAL2,
     RolePermission,
     IsActiveUser,
     IsAuthenticatedAndActive,
@@ -840,12 +839,11 @@ class PermissionTests(TestCase):
         request = self._make_request(self.admin_user, aal="aal2")
         self.assertTrue(perm.has_permission(request, None))
 
-    def test_is_admin_user_denies_admin_without_aal2(self):
-        """IsAdminUser refuse ADMIN sans AAL2."""
+    def test_is_admin_user_allows_admin_with_aal1(self):
+        """IsAdminUser autorise ADMIN avec AAL1."""
         perm = IsAdminUser()
         request = self._make_request(self.admin_user, aal="aal1")
-        self.assertFalse(perm.has_permission(request, None))
-        self.assertEqual(perm.code, "AAL2_REQUIRED")
+        self.assertTrue(perm.has_permission(request, None))
 
     def test_is_admin_user_denies_teacher(self):
         """IsAdminUser refuse TEACHER même avec AAL2."""
@@ -902,18 +900,6 @@ class PermissionTests(TestCase):
         self.assertTrue(perm.has_permission(self._make_request(self.teacher_user, aal="aal1"), None))
         self.assertFalse(perm.has_permission(self._make_request(self.student_user, aal="aal1"), None))
 
-    def test_require_aal2_allows_aal2(self):
-        """RequireAAL2 autorise si AAL2."""
-        perm = RequireAAL2()
-        request = self._make_request(self.student_user, aal="aal2")
-        self.assertTrue(perm.has_permission(request, None))
-
-    def test_require_aal2_denies_aal1(self):
-        """RequireAAL2 refuse si AAL1."""
-        perm = RequireAAL2()
-        request = self._make_request(self.student_user, aal="aal1")
-        self.assertFalse(perm.has_permission(request, None))
-
     def test_role_permission_with_required_roles_on_view(self):
         """RolePermission utilise required_roles de la vue."""
         perm = RolePermission()
@@ -962,9 +948,7 @@ class PermissionTests(TestCase):
                 for permission in (IsAdminUser, IsTeacherUser, IsStudentUser):
                     with self.subTest(role=user.role, aal=aal, permission=permission.__name__):
                         request = self._make_request(user, aal)
-                        allowed = permission is expected and (
-                            user.role != User.Role.ADMIN or aal == "aal2"
-                        )
+                        allowed = permission is expected
                         self.assertIs(permission().has_permission(request, None), allowed)
 
     def test_inactive_account_denied_even_with_aal2(self):
@@ -989,16 +973,16 @@ class PermissionTests(TestCase):
         request = self._make_request(self.student_user, "aal3")
         self.assertFalse(IsStudentUser().has_permission(request, None))
 
-    def test_admin_aal1_blocked_by_generic_and_shared_permissions(self):
+    def test_admin_aal1_allowed_by_explicit_admin_permissions(self):
         request = self._make_request(self.admin_user, "aal1")
 
         class ExplicitView:
             required_roles = [User.Role.ADMIN]
 
-        self.assertFalse(RolePermission().has_permission(request, ExplicitView()))
-        self.assertFalse(IsAdminOrTeacher().has_permission(request, None))
-        self.assertFalse(IsAuthenticatedAndActive().has_permission(request, None))
-        self.assertFalse(role_required(User.Role.ADMIN)().has_permission(request, None))
+        self.assertTrue(RolePermission().has_permission(request, ExplicitView()))
+        self.assertTrue(IsAdminOrTeacher().has_permission(request, None))
+        self.assertTrue(IsAuthenticatedAndActive().has_permission(request, None))
+        self.assertTrue(role_required(User.Role.ADMIN)().has_permission(request, None))
         self.assertTrue(IsActiveUser().has_permission(request, None))
 
     def test_specialized_permission_cannot_be_broadened_by_view(self):
@@ -1064,11 +1048,11 @@ class PermissionTests(TestCase):
         ):
             self.assertFalse(IsOwner().has_object_permission(request, None, obj))
 
-    def test_owner_permission_requires_admin_aal2_even_for_own_object(self):
+    def test_owner_permission_accepts_admin_own_object_at_aal1(self):
         from types import SimpleNamespace
 
         obj = SimpleNamespace(owner=self.admin_user)
-        self.assertFalse(IsOwner().has_object_permission(
+        self.assertTrue(IsOwner().has_object_permission(
             self._make_request(self.admin_user, "aal1"), None, obj
         ))
         self.assertTrue(IsOwner().has_object_permission(
@@ -1096,7 +1080,7 @@ class PermissionTests(TestCase):
                     self.assertEqual(response.status_code, 403)
 
     @patch("accounts.authentication.verify_supabase_jwt")
-    def test_drf_explicit_role_and_mfa_enforcement(self, mock_verify):
+    def test_drf_explicit_role_enforcement(self, mock_verify):
         from rest_framework.views import APIView
         from rest_framework.response import Response
 
@@ -1123,12 +1107,8 @@ class PermissionTests(TestCase):
                         response = cls.as_view()(self.factory.get(
                             "/test/", HTTP_AUTHORIZATION="Bearer test-token"
                         ))
-                        expected = user.role == allowed_role and (
-                            user.role != User.Role.ADMIN or aal == "aal2"
-                        )
+                        expected = user.role == allowed_role
                         self.assertEqual(response.status_code, 200 if expected else 403)
-                        if user.role == User.Role.ADMIN and aal == "aal1":
-                            self.assertEqual(response.data["code"], "AAL2_REQUIRED")
 
 
 # ============================================================
@@ -1185,17 +1165,17 @@ class MeEndpointTests(TestCase):
         self.assertEqual(response.data["langue_interface"], "FR")
         self.assertEqual(response.data["theme_interface"], "CLAIR")
         self.assertEqual(response.data["aal"], "aal1")
-        self.assertIs(response.data["mfa_required"], False)
+
         self.assertEqual(set(response.data), {
             "id", "nom", "prenom", "email", "role", "statut",
-            "langue_interface", "theme_interface", "aal", "mfa_required",
+            "langue_interface", "theme_interface", "aal",
         })
         self.assertIn("no-store", response["Cache-Control"])
         self.assertIn("private", response["Cache-Control"])
 
     @patch("accounts.authentication.verify_supabase_jwt")
     def test_me_contract_all_roles_and_aal_levels(self, mock_verify):
-        """Le profil reste accessible à ADMIN AAL1 pour effectuer le MFA."""
+        """Le profil reste accessible aux trois rôles actifs."""
         from django.utils.translation import override
 
         for role in User.Role.values:
@@ -1237,7 +1217,7 @@ class MeEndpointTests(TestCase):
                         "langue_interface": "AR",
                         "theme_interface": "SOMBRE",
                         "aal": aal,
-                        "mfa_required": role == User.Role.ADMIN and aal == "aal1",
+
                     })
                     self.assertIn("no-store", response["Cache-Control"])
 
@@ -1451,7 +1431,7 @@ class AuthenticationIntegrationTests(TestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(response.data["role"], "ADMIN")
         self.assertEqual(response.data["aal"], "aal2")
-        self.assertIs(response.data["mfa_required"], False)
+
 
     @patch("accounts.jwt_service.get_jwks_cache")
     def test_full_flow_teacher_access(self, mock_get_cache):

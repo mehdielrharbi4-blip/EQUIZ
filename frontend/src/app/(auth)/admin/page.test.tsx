@@ -8,7 +8,7 @@ import type { UserMeResponse } from "@/lib/api/auth-contract"
 const profile: UserMeResponse = {
   id: "22222222-2222-4222-8222-222222222222", nom: "Example", prenom: "Test", email: "test@example.com",
   role: "ADMIN", statut: "ACTIF", langue_interface: "FR", theme_interface: "CLAIR",
-  aal: "aal2", mfa_required: false,
+  aal: "aal2",
 }
 const mockUseAuth = jest.fn<{ user: UserMeResponse | null; loading: boolean }, []>()
 jest.mock("@/lib/context/AuthProvider", () => ({ useAuth: () => mockUseAuth() }))
@@ -26,12 +26,12 @@ describe("Admin dashboard", () => {
     expect(screen.getByRole("heading", { name: "Espace administrateur" })).toBeInTheDocument()
     expect(screen.getByText("Test Example")).toBeInTheDocument()
   })
-  it("lists only planned role features, without active fake actions", () => {
+  it("lists available user management and three planned features", () => {
     show()
     for (const label of ["Gestion des utilisateurs", "Gestion des promotions", "Administration des modules", "Sécurité et audit"]) {
       expect(screen.getByRole("heading", { name: label })).toBeInTheDocument()
     }
-    expect(screen.getAllByText("Non disponible à cette étape")).toHaveLength(4)
+    expect(screen.getAllByText("Non disponible à cette étape")).toHaveLength(3)
     expect(screen.queryByRole("link")).not.toBeInTheDocument()
   })
   it("does not show misleading metrics or forbidden functions", () => {
@@ -68,14 +68,13 @@ describe("Admin dashboard", () => {
     show()
     expect(screen.getByRole("alert")).toBeInTheDocument()
   })
-  it("shows the verified MFA level", () => {
+  it("does not display a second-factor requirement", () => {
     show()
-    expect(screen.getByText("MFA vérifié (AAL2)")).toBeInTheDocument()
+    expect(screen.queryByText(/MFA/)).not.toBeInTheDocument()
   })
-  it("does not show administrative content with AAL1", () => {
-    mockUseAuth.mockReturnValue({ user: { ...profile, aal: "aal1", mfa_required: true }, loading: false })
+  it("shows administrative content with AAL1", () => {
+    mockUseAuth.mockReturnValue({ user: { ...profile, aal: "aal1" }, loading: false })
     show()
-    expect(screen.getByRole("alert")).toBeInTheDocument()
-    expect(screen.queryByText("Gestion des utilisateurs")).not.toBeInTheDocument()
+    expect(screen.getByRole("heading", { name: "Gestion des utilisateurs" })).toBeInTheDocument()
   })
 })

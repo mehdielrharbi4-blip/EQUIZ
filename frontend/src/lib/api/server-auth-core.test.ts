@@ -4,10 +4,10 @@ import type { UserMeResponse } from "./auth-contract"
 
 const profile: UserMeResponse = {
   id: "22222222-2222-4222-8222-222222222222", nom: "Test", prenom: "User", email: "test@example.com",
-  role: "STUDENT", statut: "ACTIF", langue_interface: "FR", theme_interface: "CLAIR", aal: "aal1", mfa_required: false,
+  role: "STUDENT", statut: "ACTIF", langue_interface: "FR", theme_interface: "CLAIR", aal: "aal1",
 }
 function result(role: Role, aal: "aal1" | "aal2"): AuthResult {
-  return { kind: "authenticated", profile: { ...profile, role, aal, mfa_required: role === "ADMIN" && aal === "aal1" } }
+  return { kind: "authenticated", profile: { ...profile, role, aal } }
 }
 function harness() {
   const read = jest.fn(async () => ({ data: { session: { access_token: "token" } }, error: null }))
@@ -23,8 +23,8 @@ describe("SSR authorization", () => {
       expect(d).toEqual(required === role ? { kind: "allow" } : { kind: "redirect", path: `/${role.toLowerCase()}` })
     }
   })
-  it.each(["ADMIN", "TEACHER", "STUDENT"] as Role[])("sends AAL1 admin to MFA for %s", role => {
-    expect(decideAccess(result("ADMIN", "aal1"), role)).toEqual({ kind: "redirect", path: "/mfa" })
+  it.each(["ADMIN", "TEACHER", "STUDENT"] as Role[])("routes AAL1 admin according to role for %s", role => {
+    expect(decideAccess(result("ADMIN", "aal1"), role)).toEqual(role === "ADMIN" ? { kind: "allow" } : { kind: "redirect", path: "/admin" })
   })
   it.each(["TEACHER", "STUDENT"] as Role[])("allows AAL1 for %s", role => {
     expect(decideAccess(result(role, "aal1"), role)).toEqual({ kind: "allow" })

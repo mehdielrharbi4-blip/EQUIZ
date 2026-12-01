@@ -1,5 +1,7 @@
 "use client"
 
+import { useState } from "react"
+import { AdminUsers } from "./AdminUsers"
 import { useAuth } from "./AuthProvider"
 import { useLanguage } from "./LanguageProvider"
 import { PreferenceControls } from "./PreferenceControls"
@@ -21,38 +23,48 @@ const content: Record<Role, { title: TranslationKey; label: TranslationKey; item
 // Presentation only. The enclosing server page and Django enforce access.
 export function RoleDashboard({ role }: { role: Role }) {
   const { user, loading } = useAuth()
+  const [showUsers, setShowUsers] = useState(false)
   const { t, direction } = useLanguage()
   if (loading) return <p role="status">{t("common.loading")}</p>
-  if (!user || user.role !== role || (role === "ADMIN" && (user.aal !== "aal2" || user.mfa_required))) {
+  if (!user || user.role !== role) {
     return <p role="alert">{t("ui.session_changed")}</p>
   }
   const spec = content[role]
   return (
-    <main dir={direction} className="mx-auto max-w-5xl w-full p-6 space-y-6">
-      <header className="flex flex-wrap justify-between items-center gap-4 border-b pb-4">
-        <div><p className="font-bold">E-QUIZ</p><p>{t(spec.label)}</p></div>
-        <form method="post" action="/logout">
-          <button type="submit" className="rounded border px-4 py-2">{t("nav.logout")}</button>
+    <main dir={direction} className="eq-shell">
+      <aside className="eq-sidebar">
+        <div className="eq-sidebar-head">E-QUIZ</div>
+        <nav className="eq-nav" aria-label={t("nav.dashboard")}>
+          <button type="button" className="eq-nav-item text-start" aria-current={!showUsers ? "page" : undefined} onClick={() => setShowUsers(false)}>{t("nav.dashboard")}</button>
+          {spec.items.map(item => item === "ui.admin_users" ? <button type="button" key={item} className="eq-nav-item text-start" aria-current={showUsers ? "page" : undefined} onClick={() => setShowUsers(true)}>{t(item)}</button> : <span key={item} className="eq-nav-item" aria-disabled="true">{t(item)}</span>)}
+        </nav>
+        <form className="eq-sidebar-foot" method="post" action="/logout">
+          <button type="submit">{t("nav.logout")}</button>
         </form>
-      </header>
-      <section className="space-y-2">
-        <h1 className="text-2xl font-bold">{t(spec.title)}</h1>
-        <p>{user.prenom} {user.nom}</p>
-        {role === "ADMIN" && <p>{t("ui.mfa_verified")}</p>}
-      </section>
-      <section aria-label={t("ui.local_preferences")} className="space-y-2">
-        <p className="text-sm text-muted-foreground">{t("ui.local_preferences")}</p>
-        <PreferenceControls />
-      </section>
-      <section className="space-y-3">
-        <h2 className="text-lg font-semibold">{t("ui.pending")}</h2>
-        <ul className="grid gap-3 sm:grid-cols-2">
-          {spec.items.map(item => <li key={item} className="rounded-lg border bg-card p-4">
-            <h3 className="font-medium">{t(item)}</h3>
-            <p className="text-sm text-muted-foreground">{t("ui.not_ready")}</p>
-          </li>)}
-        </ul>
-      </section>
+      </aside>
+      <div className="eq-main">
+        <header className="eq-topbar">
+          <span>{t(spec.label)}</span>
+          <section aria-label={t("ui.local_preferences")}><PreferenceControls /></section>
+        </header>
+        <div className="eq-content space-y-6">
+          <section className="space-y-2">
+            <h1>{t(spec.title)}</h1>
+            <p>{user.prenom} {user.nom}</p>
+          </section>
+          {role === "ADMIN" && showUsers ? (<>
+            <button type="button" className="eq-user-secondary" onClick={() => setShowUsers(false)}>{t("nav.dashboard")}</button>
+            {user.session?.access_token ? <AdminUsers key={user.session.access_token} token={user.session.access_token} /> : <p role="alert">{t("ui.session_changed")}</p>}
+          </>) : <section className="space-y-3">
+            <h2 className="text-lg font-semibold">{t("ui.pending")}</h2>
+            <ul className="eq-feature-grid">
+              {spec.items.map(item => <li key={item} className="eq-feature">
+                <h3>{t(item)}</h3>{item === "ui.admin_users" ? <button type="button" className="eq-user-primary" onClick={() => setShowUsers(true)}>{t(item)}</button> : <p className="eq-muted">{t("ui.not_ready")}</p>}
+              </li>)}
+            </ul>
+          </section>}
+        </div>
+      </div>
     </main>
   )
 }

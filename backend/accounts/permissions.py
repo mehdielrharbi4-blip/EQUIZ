@@ -30,8 +30,7 @@ def _aal(request):
 class IsActiveUser(permissions.BasePermission):
     """Profil actif : réservé aux parcours d'authentification explicites.
 
-    Autorise ADMIN AAL1 pour /api/auth/me/. Ne pas utiliser seul sur une
-    opération métier.
+    Réservé aux parcours de profil. Ne remplace pas une permission métier.
     """
 
     message = "Utilisateur inactif ou désactivé"
@@ -42,7 +41,7 @@ class IsActiveUser(permissions.BasePermission):
 
 
 class IsAuthenticatedAndActive(IsActiveUser):
-    """Session métier valide ; ADMIN doit avoir AAL2.
+    """Session métier valide pour tout rôle actif.
 
     Ne remplace pas une restriction de rôle ou de périmètre métier.
     """
@@ -56,10 +55,6 @@ class IsAuthenticatedAndActive(IsActiveUser):
         if request.user.role not in User.Role.values:
             self.code = "INSUFFICIENT_ROLE"
             self.message = "Rôle métier invalide"
-            return False
-        if request.user.role == User.Role.ADMIN and aal != "aal2":
-            self.message = "Authentification AAL2 requise pour les administrateurs"
-            self.code = "AAL2_REQUIRED"
             return False
         if aal is None:
             self.message = "Niveau d'authentification non confirmé"
@@ -170,19 +165,6 @@ class IsOwner(IsAuthenticatedAndActive):
 # Préférer IsOwner pour les nouvelles vues.
 IsOwnerOrAdmin = IsOwner
 
-
-class RequireAAL2(IsAuthenticatedAndActive):
-    """Niveau AAL2 obligatoire pour toute opération sensible explicite."""
-
-    message = "Authentification AAL2 requise pour cette action"
-    code = "AAL2_REQUIRED"
-
-    def has_permission(self, request, view) -> bool:
-        if not super().has_permission(request, view):
-            return False
-        self.message = RequireAAL2.message
-        self.code = RequireAAL2.code
-        return _aal(request) == "aal2"
 
 
 def role_required(*roles: User.Role):
