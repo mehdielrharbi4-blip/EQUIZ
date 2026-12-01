@@ -66,6 +66,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "rest_framework",
     "accounts",
+    "academics",
 ]
 
 
@@ -388,3 +389,9 @@ LOGGING = {
         },
     },
 }
+
+# E-QUIZ SHARED CORS
+from config.cors_settings import configure_cors as _configure_cors
+
+_configure_cors(globals())
+del _configure_cors

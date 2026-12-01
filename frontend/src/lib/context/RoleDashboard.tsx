@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import { AdminUsers } from "./AdminUsers"
+import { AdminPromotions } from "./AdminPromotions"
 import { useAuth } from "./AuthProvider"
 import { useLanguage } from "./LanguageProvider"
 import { PreferenceControls } from "./PreferenceControls"
@@ -23,7 +24,7 @@ const content: Record<Role, { title: TranslationKey; label: TranslationKey; item
 // Presentation only. The enclosing server page and Django enforce access.
 export function RoleDashboard({ role }: { role: Role }) {
   const { user, loading } = useAuth()
-  const [showUsers, setShowUsers] = useState(false)
+  const [section, setSection] = useState<"dashboard" | "users" | "promotions">("dashboard")
   const { t, direction } = useLanguage()
   if (loading) return <p role="status">{t("common.loading")}</p>
   if (!user || user.role !== role) {
@@ -35,8 +36,8 @@ export function RoleDashboard({ role }: { role: Role }) {
       <aside className="eq-sidebar">
         <div className="eq-sidebar-head">E-QUIZ</div>
         <nav className="eq-nav" aria-label={t("nav.dashboard")}>
-          <button type="button" className="eq-nav-item text-start" aria-current={!showUsers ? "page" : undefined} onClick={() => setShowUsers(false)}>{t("nav.dashboard")}</button>
-          {spec.items.map(item => item === "ui.admin_users" ? <button type="button" key={item} className="eq-nav-item text-start" aria-current={showUsers ? "page" : undefined} onClick={() => setShowUsers(true)}>{t(item)}</button> : <span key={item} className="eq-nav-item" aria-disabled="true">{t(item)}</span>)}
+          <button type="button" className="eq-nav-item text-start" aria-current={section === "dashboard" ? "page" : undefined} onClick={() => setSection("dashboard")}>{t("nav.dashboard")}</button>
+          {spec.items.map(item => item === "ui.admin_users" ? <button type="button" key={item} className="eq-nav-item text-start" aria-current={section === "users" ? "page" : undefined} onClick={() => setSection("users")}>{t(item)}</button> : item === "ui.admin_promotions" ? <button type="button" key={item} className="eq-nav-item text-start" aria-current={section === "promotions" ? "page" : undefined} onClick={() => setSection("promotions")}>{t(item)}</button> : <span key={item} className="eq-nav-item" aria-disabled="true">{t(item)}</span>)}
         </nav>
         <form className="eq-sidebar-foot" method="post" action="/logout">
           <button type="submit">{t("nav.logout")}</button>
@@ -52,14 +53,17 @@ export function RoleDashboard({ role }: { role: Role }) {
             <h1>{t(spec.title)}</h1>
             <p>{user.prenom} {user.nom}</p>
           </section>
-          {role === "ADMIN" && showUsers ? (<>
-            <button type="button" className="eq-user-secondary" onClick={() => setShowUsers(false)}>{t("nav.dashboard")}</button>
+          {role === "ADMIN" && section === "users" ? (<>
+            <button type="button" className="eq-user-secondary" onClick={() => setSection("dashboard")}>{t("nav.dashboard")}</button>
             {user.session?.access_token ? <AdminUsers key={user.session.access_token} token={user.session.access_token} /> : <p role="alert">{t("ui.session_changed")}</p>}
+          </>) : role === "ADMIN" && section === "promotions" ? (<>
+            <button type="button" className="eq-user-secondary" onClick={() => setSection("dashboard")}>{t("nav.dashboard")}</button>
+            {user.session?.access_token ? <AdminPromotions key={user.session.access_token} token={user.session.access_token} /> : <p role="alert">{t("ui.session_changed")}</p>}
           </>) : <section className="space-y-3">
             <h2 className="text-lg font-semibold">{t("ui.pending")}</h2>
             <ul className="eq-feature-grid">
               {spec.items.map(item => <li key={item} className="eq-feature">
-                <h3>{t(item)}</h3>{item === "ui.admin_users" ? <button type="button" className="eq-user-primary" onClick={() => setShowUsers(true)}>{t(item)}</button> : <p className="eq-muted">{t("ui.not_ready")}</p>}
+                <h3>{t(item)}</h3>{item === "ui.admin_users" ? <button type="button" className="eq-user-primary" onClick={() => setSection("users")}>{t(item)}</button> : item === "ui.admin_promotions" ? <button type="button" className="eq-user-primary" onClick={() => setSection("promotions")}>{t(item)}</button> : <p className="eq-muted">{t("ui.not_ready")}</p>}
               </li>)}
             </ul>
           </section>}

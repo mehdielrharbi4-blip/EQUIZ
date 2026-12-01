@@ -61,7 +61,7 @@ CORS_ALLOWED_ORIGINS = [
 
 CORS_ALLOWED_ORIGIN_REGEXES = []
 
-CORS_URLS_REGEX = r"^/api/(?:auth/me|admin/users(?:/[0-9a-fA-F-]{36})?)/$"
+CORS_URLS_REGEX = r"^/api/(?:auth/me|admin/users(?:/[0-9a-fA-F-]{36})?|admin/promotions)/$"
 
 CORS_ALLOW_METHODS = [
     "GET",
@@ -86,3 +86,9 @@ EQUIZ_CREATION_ENABLED = (
     and EQUIZ_SUPABASE_SECRET_KEY.startswith("sb_secret_")
     and SUPABASE_URL == "https://iltbddstadjeokiglvyw.supabase.co"
 )
+
+# E-QUIZ SHARED CORS
+from config.cors_settings import configure_cors as _configure_cors
+
+_configure_cors(globals())
+del _configure_cors

@@ -1,0 +1,71 @@
+"""Academic organization; accounts remain managed by accounts.User."""
+import uuid
+from django.conf import settings
+from django.db import models
+from django.db.models import Q, F
+from django.db.models.functions import Lower
+from django.utils import timezone
+
+
+class AnneeUniversitaire(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    debut = models.PositiveSmallIntegerField(unique=True)
+
+    class Meta:
+        db_table = "annee_universitaire"
+        constraints = [models.CheckConstraint(condition=Q(debut__gte=1900, debut__lte=2200), name="annee_debut_valide")]
+
+
+class Cursus(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    nom = models.CharField(max_length=100)
+
+    class Meta:
+        db_table = "cursus"
+        constraints = [models.UniqueConstraint(Lower("nom"), name="cursus_nom_unique_ci")]
+
+
+class Promotion(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    annee = models.ForeignKey(AnneeUniversitaire, on_delete=models.PROTECT)
+    cursus = models.ForeignKey(Cursus, on_delete=models.PROTECT)
+    niveau = models.CharField(max_length=30)
+    annee_diplomation = models.PositiveSmallIntegerField()
+    date_archivage = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        db_table = "promotion"
+        constraints = [
+            models.UniqueConstraint(fields=["annee", "cursus", "niveau"], name="promotion_espace_unique"),
+            models.CheckConstraint(condition=Q(annee_diplomation__gte=1901, annee_diplomation__lte=2201), name="promotion_diplome_valide"),
+        ]
+
+
+class AffectationEtudiant(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    etudiant = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="affectations_etudiant")
+    promotion = models.ForeignKey(Promotion, on_delete=models.PROTECT, related_name="affectations")
+    debut = models.DateTimeField(default=timezone.now)
+    fin = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        db_table = "affectation_etudiant"
+        constraints = [
+            models.UniqueConstraint(fields=["etudiant"], condition=Q(fin__isnull=True), name="etudiant_une_affectation_active"),
+            models.CheckConstraint(condition=Q(fin__isnull=True) | Q(fin__gte=F("debut")), name="affectation_dates_valides"),
+        ]
+
+
+class AutorisationEnseignant(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    enseignant = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="autorisations_enseignant")
+    promotion = models.ForeignKey(Promotion, on_delete=models.PROTECT, related_name="autorisations")
+    debut = models.DateTimeField(default=timezone.now)
+    fin = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        db_table = "autorisation_enseignant"
+        constraints = [
+            models.UniqueConstraint(fields=["enseignant", "promotion"], condition=Q(fin__isnull=True), name="enseignant_promotion_active_unique"),
+            models.CheckConstraint(condition=Q(fin__isnull=True) | Q(fin__gte=F("debut")), name="autorisation_dates_valides"),
+        ]

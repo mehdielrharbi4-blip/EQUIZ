@@ -26,12 +26,12 @@ describe("Admin dashboard", () => {
     expect(screen.getByRole("heading", { name: "Espace administrateur" })).toBeInTheDocument()
     expect(screen.getByText("Test Example")).toBeInTheDocument()
   })
-  it("lists available user management and three planned features", () => {
+  it("lists available account and cohort management and two planned features", () => {
     show()
     for (const label of ["Gestion des utilisateurs", "Gestion des promotions", "Administration des modules", "Sécurité et audit"]) {
       expect(screen.getByRole("heading", { name: label })).toBeInTheDocument()
     }
-    expect(screen.getAllByText("Non disponible à cette étape")).toHaveLength(3)
+    expect(screen.getAllByText("Non disponible à cette étape")).toHaveLength(2)
     expect(screen.queryByRole("link")).not.toBeInTheDocument()
   })
   it("does not show misleading metrics or forbidden functions", () => {

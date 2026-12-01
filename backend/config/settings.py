@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "rest_framework",
     "accounts",
+    "academics",
 ]
 
 
@@ -213,3 +214,9 @@ SUPABASE_JWKS_CACHE_TTL = 300
 
 # Timeout réseau pour fetch JWKS en secondes
 SUPABASE_JWKS_NETWORK_TIMEOUT = 5
+
+# E-QUIZ SHARED CORS
+from config.cors_settings import configure_cors as _configure_cors
+
+_configure_cors(globals())
+del _configure_cors
