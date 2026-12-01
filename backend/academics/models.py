@@ -105,3 +105,20 @@ class Chapitre(models.Model):
         constraints = [
             models.CheckConstraint(condition=~Q(titre=""), name="chapitre_titre_non_vide"),
         ]
+
+
+class Document(models.Model):
+    """Private PDF, with extracted text indexed by original page number."""
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    chapitre = models.ForeignKey(Chapitre, on_delete=models.PROTECT, related_name="documents")
+    nom = models.CharField(max_length=180)
+    taille = models.PositiveIntegerField()
+    empreinte = models.CharField(max_length=64)
+    pages = models.JSONField(default=list)
+    extraction = models.CharField(max_length=12, choices=[("PRET", "Ready"), ("PARTIEL", "Partial"), ("SCAN", "Scan")])
+    date_creation = models.DateTimeField(default=timezone.now)
+    date_archivage = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        db_table = "document_pedagogique"
+        constraints = [models.CheckConstraint(condition=Q(taille__gt=0, taille__lte=20*1024*1024), name="document_taille_valide")]

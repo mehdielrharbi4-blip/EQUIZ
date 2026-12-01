@@ -184,6 +184,23 @@ class TeacherModuleTypesView(ModuleBase):
             return conflict()
 
 
+class TeacherModuleArchiveView(ModuleBase):
+    permission_classes = [IsTeacherUser]
+    http_method_names = ["delete", "options"]
+
+    def delete(self, request, module_id):
+        with transaction.atomic():
+            teacher = locked_active_teacher(request.user)
+            if teacher is None:
+                return Response({"code": "TEACHER_REQUIRED"}, status=403)
+            module = visible_modules(teacher).select_for_update(of=("self",)).filter(pk=module_id).first()
+            if module is None:
+                return missing()
+            module.date_archivage = timezone.now()
+            module.save(update_fields=["date_archivage"])
+            return Response(status=204)
+
+
 class StudentModulesView(ModuleBase):
     permission_classes = [IsStudentUser]
     http_method_names = ["get", "head", "options"]
@@ -203,8 +220,26 @@ class ModuleChaptersView(ModuleBase):
         return Response(page_data(request, rows, lambda c: {"id": str(c.pk), "titre": c.titre}))
 
 
+class ChapterInput(StrictInput):
+    titre = serializers.CharField(max_length=180)
+
+
 class TeacherChaptersView(ModuleChaptersView):
     permission_classes = [IsTeacherUser]
+    http_method_names = ["get", "post", "head", "options"]
+
+    def post(self, request, module_id):
+        serializer = ChapterInput(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        with transaction.atomic():
+            teacher = locked_active_teacher(request.user)
+            if teacher is None:
+                return Response({"code": "TEACHER_REQUIRED"}, status=403)
+            module = visible_modules(teacher).select_for_update(of=("self",)).filter(pk=module_id).first()
+            if module is None:
+                return missing()
+            chapter = Chapitre.objects.create(module=module, **serializer.validated_data)
+            return Response({"id": str(chapter.pk), "titre": chapter.titre}, status=201)
 
 
 class TeacherChapterArchiveView(ModuleBase):

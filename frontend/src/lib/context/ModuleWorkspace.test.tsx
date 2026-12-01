@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react"
-import { ModuleWorkspace } from "./ModuleWorkspace"
+import { ModuleWorkspace, type WorkspaceMode } from "./ModuleWorkspace"
 import { LanguageProvider } from "./LanguageProvider"
 
 const cohort = {id:"12345678-1234-4234-8234-123456789abc",cursus:"EMINES",niveau:"1A",annee_diplomation:2029}
@@ -12,7 +12,7 @@ const catalog = {version:2,choices_per_question:4,orientations:ids.map((id,i)=>(
 const fetchMock = jest.fn()
 const response = (body: unknown, status = 200) => Promise.resolve({ok:status>=200&&status<300,status,json:async()=>body})
 const page = (results: unknown[]) => response({results,page:1,has_next:false})
-function show(role: "ADMIN"|"TEACHER"|"STUDENT") {return render(<LanguageProvider><ModuleWorkspace role={role} token="test-token" /></LanguageProvider>)}
+function show(role: "ADMIN"|"TEACHER"|"STUDENT", mode: WorkspaceMode = "modules") {return render(<LanguageProvider><ModuleWorkspace role={role} token="test-token" mode={mode} /></LanguageProvider>)}
 beforeEach(()=>{localStorage.clear();fetchMock.mockReset();global.fetch=fetchMock})
 
 test("teacher chooses orientations and sends exactly the validated module data", async()=>{
@@ -32,8 +32,8 @@ test("teacher chooses orientations and sends exactly the validated module data",
 })
 test("student only reads authorized modules and chapters",async()=>{
  fetchMock.mockImplementation((url:string)=>url.includes("catalog/")?response(catalog):url.includes("chapters/")?page([{id:cohort.id,titre:"Introduction"}]):page([item]))
- show("STUDENT")
- fireEvent.click(await screen.findByRole("button",{name:/Informatique/}))
+ show("STUDENT", "chapters")
+ fireEvent.change(await screen.findByLabelText("Module"),{target:{value:item.id}})
  await screen.findByText("Introduction")
  expect(screen.queryByRole("button",{name:/Créer un module|Types de questions|Retirer du catalogue|Supprimer le chapitre/})).not.toBeInTheDocument()
  expect(fetchMock.mock.calls.every(([,init])=>init.method==="GET")).toBe(true)
@@ -64,11 +64,71 @@ test("teacher confirms chapter removal and refreshes the list",async()=>{
  })
  const confirm=jest.spyOn(window,"confirm").mockReturnValue(false)
  try {
-  show("TEACHER");fireEvent.click(await screen.findByRole("button",{name:/Informatique/}))
+  show("TEACHER", "chapters");fireEvent.change(await screen.findByLabelText("Module"),{target:{value:item.id}})
   const button=await screen.findByRole("button",{name:"Supprimer le chapitre : Introduction"})
   fireEvent.click(button);expect(removed).toBe(false)
   confirm.mockReturnValue(true);fireEvent.click(button)
   await screen.findByText("Aucun chapitre disponible.")
   expect(fetchMock).toHaveBeenCalledWith(expect.stringContaining(`/teacher/modules/${item.id}/chapters/${child.id}/`),expect.objectContaining({method:"DELETE"}))
  } finally {confirm.mockRestore()}
+})
+
+
+test("teacher creates a real chapter through the authorized API",async()=>{
+ let created=false
+ const child={id:cohort.id,titre:"Introduction"}
+ fetchMock.mockImplementation((url:string,init:RequestInit)=>{
+  if(init.method==="POST"){created=true;return response(child,201)}
+  return url.includes("catalog/")?response(catalog):url.includes("promotions/")?page([cohort]):url.includes("chapters/")?page(created?[child]:[]):page([item])
+ })
+ show("TEACHER", "chapters");fireEvent.change(await screen.findByLabelText("Module"),{target:{value:item.id}})
+ fireEvent.change(screen.getByLabelText("Titre du chapitre"),{target:{value:"Introduction"}})
+ fireEvent.click(screen.getByRole("button",{name:"+ Créer un chapitre"}))
+ await screen.findByText("Introduction")
+ expect(fetchMock).toHaveBeenCalledWith(expect.stringContaining(`/teacher/modules/${item.id}/chapters/`),expect.objectContaining({method:"POST",body:JSON.stringify({titre:"Introduction"})}))
+})
+
+test("teacher must confirm removal of own module",async()=>{
+ let removed=false
+ fetchMock.mockImplementation((url:string,init:RequestInit)=>{
+  if(init.method==="DELETE"){removed=true;return response(null,204)}
+  return url.includes("catalog/")?response(catalog):url.includes("promotions/")?page([cohort]):url.includes("chapters/")?page([]):page(removed?[]:[item])
+ })
+ const confirm=jest.spyOn(window,"confirm").mockReturnValue(false)
+ try {
+  show("TEACHER");fireEvent.click(await screen.findByRole("button",{name:/Informatique/}))
+  const button=screen.getByRole("button",{name:"Supprimer le module"})
+  fireEvent.click(button);expect(removed).toBe(false)
+  confirm.mockReturnValue(true);fireEvent.click(button)
+  await screen.findByText("Aucun module actif.")
+  expect(fetchMock).toHaveBeenCalledWith(expect.stringContaining(`/teacher/modules/${item.id}/`),expect.objectContaining({method:"DELETE"}))
+ } finally {confirm.mockRestore()}
+})
+
+test("module details show general information and settings, not chapter or file operations",async()=>{
+ fetchMock.mockImplementation((url:string)=>url.includes("catalog/")?response(catalog):url.includes("promotions/")?page([cohort]):page([item]))
+ show("TEACHER");fireEvent.click(await screen.findByRole("button",{name:/Informatique/}))
+ expect(screen.getByRole("heading",{name:"Informations générales"})).toBeInTheDocument()
+ expect(screen.getByRole("button",{name:"Types de questions"})).toBeEnabled()
+ expect(screen.queryByRole("button",{name:/Créer un chapitre|Déposer le PDF/})).not.toBeInTheDocument()
+ expect(fetchMock.mock.calls.every(([url])=>!url.includes("/chapters/"))).toBe(true)
+})
+test("documents section selects a real chapter and only exposes document actions",async()=>{
+ const child={id:cohort.id,titre:"Introduction"}
+ fetchMock.mockImplementation((url:string)=>url.includes("/documents/")?page([]):url.includes("/chapters/")?page([child]):page([item]))
+ show("TEACHER","documents");fireEvent.change(await screen.findByLabelText("Module"),{target:{value:item.id}})
+ const picker=await screen.findByLabelText("Chapitre")
+ fireEvent.change(picker,{target:{value:child.id}})
+ await screen.findByText("Aucun document dans ce chapitre.")
+ expect(screen.getByRole("button",{name:"Déposer le PDF"})).toBeInTheDocument()
+ expect(screen.queryByRole("button",{name:/Créer un chapitre|Supprimer le module|Types de questions/})).not.toBeInTheDocument()
+ expect(fetchMock).toHaveBeenCalledWith(expect.stringContaining(`/teacher/modules/${item.id}/chapters/${child.id}/documents/`),expect.anything())
+})
+
+test("opening documents from a module retains the authorized module selection",async()=>{
+ fetchMock.mockImplementation((url:string)=>url.includes("/chapters/")?page([{id:cohort.id,titre:"Introduction"}]):page([item]))
+ render(<LanguageProvider><ModuleWorkspace role="STUDENT" token="test-token" mode="documents" initialModuleId={item.id}/></LanguageProvider>)
+ await screen.findByLabelText("Chapitre")
+ expect(screen.getByRole("heading",{name:/Documents pédagogiques · Informatique/})).toBeInTheDocument()
+ expect(screen.queryByRole("button",{name:/Créer un chapitre|Supprimer le module/})).not.toBeInTheDocument()
 })

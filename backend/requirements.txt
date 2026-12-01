@@ -11,3 +11,4 @@ python-dotenv==1.2.4
 sqlparse==0.6.1
 tzdata==2026.6
 django-cors-headers==4.9.0
+pypdf==6.18.1

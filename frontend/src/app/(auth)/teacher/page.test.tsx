@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from "@testing-library/react"
+import { render, screen, fireEvent, within } from "@testing-library/react"
 import Dashboard from "./dashboard"
 import { LanguageProvider } from "@/lib/context/LanguageProvider"
 import { ThemeProvider } from "@/lib/context/ThemeProvider"
@@ -10,8 +10,12 @@ const profile: UserMeResponse = {
   role: "TEACHER", statut: "ACTIF", langue_interface: "FR", theme_interface: "CLAIR",
   aal: "aal1",
 }
-const mockUseAuth = jest.fn<{ user: UserMeResponse | null; loading: boolean }, []>()
+const mockUseAuth = jest.fn<{ user: (UserMeResponse & { session?: { access_token: string } }) | null; loading: boolean }, []>()
 jest.mock("@/lib/context/AuthProvider", () => ({ useAuth: () => mockUseAuth() }))
+
+jest.mock("@/lib/context/ModuleWorkspace", () => ({
+  ModuleWorkspace: ({mode}: {mode: string}) => <div data-testid="module-workspace">{mode}</div>,
+}))
 
 function show(locale: Locale = "fr") {
   return render(<ThemeProvider><LanguageProvider initialLocale={locale}><Dashboard /></LanguageProvider></ThemeProvider>)
@@ -28,11 +32,25 @@ describe("Teacher dashboard", () => {
   })
   it("lists role features and the module entry without fake actions", () => {
     show()
-    for (const label of ["Mes modules", "Documents PDF", "Chapitres", "Types de questions autorisés", "Suivi pédagogique"]) {
+    for (const label of ["Mes modules", "Chapitres", "Documents PDF"]) {
       expect(screen.getByRole("heading", { name: label })).toBeInTheDocument()
     }
-    expect(screen.getAllByText("Non disponible à cette étape")).toHaveLength(4)
+    expect(screen.queryByText("Non disponible à cette étape")).not.toBeInTheDocument()
     expect(screen.queryByRole("link")).not.toBeInTheDocument()
+    const nav = within(screen.getByRole("navigation"))
+    expect(nav.getAllByRole("button").map(button => button.textContent)).toEqual(["Tableau de bord", "Mes modules", "Chapitres", "Documents PDF"])
+    expect(screen.queryByText("Types de questions autorisés")).not.toBeInTheDocument()
+  })
+  it("opens distinct chapter and document workspaces", () => {
+    mockUseAuth.mockReturnValue({ user: { ...profile, session: { access_token: "test-token" } }, loading: false })
+    show()
+    const nav = within(screen.getByRole("navigation"))
+    for (const label of ["Chapitres", "Documents PDF"]) {
+      const button = nav.getByRole("button", { name: label })
+      fireEvent.click(button)
+      expect(button).toHaveAttribute("aria-current", "page")
+      expect(screen.getByTestId("module-workspace")).toHaveTextContent(label === "Chapitres" ? "chapters" : "documents")
+    }
   })
   it("does not show misleading metrics or forbidden functions", () => {
     show()

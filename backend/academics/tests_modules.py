@@ -208,10 +208,57 @@ class ModuleTests(TestCase):
         c.refresh_from_db()
         self.assertIsNone(c.date_archivage)
 
-    def test_no_chapter_creation_or_quiz_from_b(self):
+    def test_teacher_creates_chapter_and_student_reads_it(self):
         module = self.create()
-        self.assertEqual(self.client.post(self.chapter_url(module, True), {"titre": "Fake"}, format="json").status_code, 405)
+        url = self.chapter_url(module, True)
+        response = self.client.post(url, {"titre": "  Introduction  "}, format="json")
+        self.assertEqual(response.status_code, 201)
+        self.assertEqual(response.data["titre"], "Introduction")
+        self.assertEqual(Chapitre.objects.get(pk=response.data["id"]).module_id, module.pk)
+        self.auth(self.student)
+        self.assertEqual(self.client.get(self.chapter_url(module)).data["results"], [response.data])
+        self.assertEqual(self.client.post(self.chapter_url(module), {"titre": "No"}, format="json").status_code, 405)
+
+    def test_chapter_creation_boundaries_and_input(self):
+        module = self.create()
+        url = self.chapter_url(module, True)
+        for user, status in ((self.admin, 403), (self.student, 403), (self.other_teacher, 404)):
+            self.auth(user)
+            self.assertEqual(self.client.post(url, {"titre": "No"}, format="json").status_code, status)
+        self.auth(self.teacher)
+        for payload in ({"titre": " "}, {"titre": "x" * 181}, {"titre": "X", "module": str(module.pk)}):
+            self.assertEqual(self.client.post(url, payload, format="json").status_code, 400)
+        self.grant.fin = timezone.now()
+        self.grant.save(update_fields=["fin"])
+        self.assertEqual(self.client.post(url, {"titre": "No"}, format="json").status_code, 404)
         self.assertFalse(Chapitre.objects.exists())
+
+    def test_teacher_archives_own_module_only(self):
+        module = self.create()
+        chapter = Chapitre.objects.create(module=module, titre="Introduction")
+        url = f"{self.teacher_url}{module.pk}/"
+        for user, status in ((self.admin, 403), (self.student, 403), (self.other_teacher, 404)):
+            self.auth(user)
+            self.assertEqual(self.client.delete(url).status_code, status)
+        self.auth(self.teacher)
+        self.assertEqual(self.client.delete(url).status_code, 204)
+        self.assertEqual(self.client.delete(url).status_code, 404)
+        module.refresh_from_db()
+        self.assertIsNotNone(module.date_archivage)
+        self.assertTrue(Chapitre.objects.filter(pk=chapter.pk).exists())
+        self.auth(self.student)
+        self.assertEqual(self.client.get(self.student_url).data["results"], [])
+        self.assertEqual(self.client.get(self.chapter_url(module)).status_code, 404)
+        self.auth(self.admin)
+        self.assertEqual(self.client.get(self.admin_url).data["results"], [])
+
+    def test_teacher_cannot_archive_after_authorization_revoked(self):
+        module = self.create()
+        self.grant.fin = timezone.now()
+        self.grant.save(update_fields=["fin"])
+        self.assertEqual(self.client.delete(f"{self.teacher_url}{module.pk}/").status_code, 404)
+        module.refresh_from_db()
+        self.assertIsNone(module.date_archivage)
 
     def test_catalog_api_and_roles(self):
         url = "/api/academics/catalog/"

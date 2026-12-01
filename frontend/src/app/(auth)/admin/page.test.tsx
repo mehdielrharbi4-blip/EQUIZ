@@ -26,17 +26,17 @@ describe("Admin dashboard", () => {
     expect(screen.getByRole("heading", { name: "Espace administrateur" })).toBeInTheDocument()
     expect(screen.getByText("Test Example")).toBeInTheDocument()
   })
-  it("lists available account, cohort and module management and one planned feature", () => {
+  it("lists available account, cohort and module management", () => {
     show()
-    for (const label of ["Gestion des utilisateurs", "Gestion des promotions", "Administration des modules", "Sécurité et audit"]) {
+    for (const label of ["Gestion des utilisateurs", "Gestion des promotions", "Administration des modules"]) {
       expect(screen.getByRole("heading", { name: label })).toBeInTheDocument()
     }
-    expect(screen.getAllByText("Non disponible à cette étape")).toHaveLength(1)
+    expect(screen.queryByText("Non disponible à cette étape")).not.toBeInTheDocument()
     expect(screen.queryByRole("link")).not.toBeInTheDocument()
   })
   it("does not show misleading metrics or forbidden functions", () => {
     show()
-    for (const label of ["Gestion des quiz", "Quiz publiés", "1,234", "Générer un quiz"]) {
+    for (const label of ["Gestion des quiz", "Quiz publiés", "1,234", "Générer un quiz", "Documents PDF", "Chapitres"]) {
       expect(screen.queryByText(label)).not.toBeInTheDocument()
     }
   })

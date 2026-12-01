@@ -28,10 +28,10 @@ describe("Student dashboard", () => {
   })
   it("lists role features and the module entry without fake actions", () => {
     show()
-    for (const label of ["Mes cours", "Générer un quiz", "Mes corrections", "Ma progression"]) {
+    for (const label of ["Mes cours", "Chapitres", "Documents PDF"]) {
       expect(screen.getByRole("heading", { name: label })).toBeInTheDocument()
     }
-    expect(screen.getAllByText("Non disponible à cette étape")).toHaveLength(3)
+    expect(screen.queryByText("Non disponible à cette étape")).not.toBeInTheDocument()
     expect(screen.queryByRole("link")).not.toBeInTheDocument()
   })
   it("does not show misleading metrics or forbidden functions", () => {
