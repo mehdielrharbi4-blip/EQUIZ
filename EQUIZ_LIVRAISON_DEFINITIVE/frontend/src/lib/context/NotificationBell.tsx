@@ -1,0 +1,19 @@
+"use client"
+import {useEffect,useRef,useState} from "react"
+
+type EventSection="modules"|"assignments"|"reports"
+type Notice={id:string;title:string;message:string;section:EventSection}
+const base=(process.env.NEXT_PUBLIC_API_URL||"http://127.0.0.1:8000").replace(/\/+$/,"")+"/api/notifications/"
+function valid(v:unknown):v is Notice {if(!v||typeof v!=="object")return false;const a=v as Record<string,unknown>;return typeof a.id==="string"&&typeof a.title==="string"&&typeof a.message==="string"&&["modules","assignments","reports"].includes(String(a.section))}
+export function NotificationBell({owner,token,onNavigate,disabled=false}:{owner:string;token:string;onNavigate:(s:EventSection,noticeId:string)=>void;disabled?:boolean}){
+ const [rows,setRows]=useState<Notice[]>([]),[seen,setSeen]=useState<string[]>([]),[open,setOpen]=useState(false),[unavailable,setUnavailable]=useState(false)
+ const key=`equiz.notifications.seen.${owner}`
+ const bellRef=useRef<HTMLDivElement>(null)
+ const triggerRef=useRef<HTMLButtonElement>(null)
+ useEffect(()=>{if(!open||disabled)return;const outside=(e:PointerEvent)=>{if(e.target instanceof Node&&!bellRef.current?.contains(e.target))setOpen(false)};const escape=(e:KeyboardEvent)=>{if(e.key==="Escape"){setOpen(false);triggerRef.current?.focus()}};document.addEventListener("pointerdown",outside);document.addEventListener("keydown",escape);return()=>{document.removeEventListener("pointerdown",outside);document.removeEventListener("keydown",escape)}},[open,disabled])
+ useEffect(()=>{try{const a:unknown=JSON.parse(localStorage.getItem(key)||"[]");setSeen(Array.isArray(a)?a.filter((s):s is string=>typeof s==="string").slice(0,500):[])}catch{setSeen([])}},[key])
+ useEffect(()=>{const c=new AbortController();let running=false;async function load(){if(running)return;running=true;try{const r=await fetch(base,{headers:{Authorization:`Bearer ${token}`},cache:"no-store",signal:c.signal});if(!r.ok)throw Error("notification");const v=await r.json();if(!Array.isArray(v.results)||!v.results.every(valid))throw Error("notification");if(!c.signal.aborted){setRows(v.results);setUnavailable(false)}}catch{if(!c.signal.aborted)setUnavailable(true)}finally{running=false}}void load();const id=window.setInterval(()=>void load(),45000);return()=>{c.abort();window.clearInterval(id)}},[token])
+ const unread=rows.filter(r=>!seen.includes(r.id)).length
+ function mark(ids:string[]){const next=Array.from(new Set([...ids,...seen])).slice(0,500);setSeen(next);try{localStorage.setItem(key,JSON.stringify(next))}catch{/* local preference only */}}
+ return <div ref={bellRef} className="eq-notification"><button ref={triggerRef} type="button" disabled={disabled} className="eq-user-secondary eq-notification-trigger" aria-label={`Notifications (${unread} non lues)`} aria-expanded={open&&!disabled} onClick={()=>setOpen(v=>!v)}><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 9h18c0-1-3-2-3-9M10 21h4"/></svg>{unread>0&&<span className="eq-notification-badge">{unread>99?"99+":unread}</span>}</button>{open&&!disabled&&<section className="eq-notification-panel" aria-label="Centre de notifications"><div className="eq-attempt-head"><h3>Notifications</h3><button type="button" className="eq-user-secondary" onClick={()=>mark(rows.map(r=>r.id))}>Tout lire</button><button type="button" aria-label="Fermer les notifications" className="eq-user-secondary" onClick={()=>setOpen(false)}>×</button></div>{unavailable&&<p className="eq-muted">Actualisation indisponible.</p>}{rows.length===0?<p className="eq-muted">Aucune notification pour le moment.</p>:rows.map(r=><button type="button" className="eq-notification-row" data-unread={!seen.includes(r.id)} key={r.id} onClick={()=>{mark([r.id]);setOpen(false);onNavigate(r.section,r.id)}}><strong>{r.title}</strong><small>{r.message}</small></button>)}</section>}</div>
+}

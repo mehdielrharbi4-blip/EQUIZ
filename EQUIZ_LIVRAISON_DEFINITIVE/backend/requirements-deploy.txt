@@ -1,0 +1,7 @@
+-r requirements.txt
+# Required by the existing worker but missing from the base Django lock list.
+# Ranges are provisional; replace with the exact validated local versions if available.
+httpx>=0.28,<1
+sympy>=1.13,<2
+pint>=0.24,<1
+gunicorn>=23,<24

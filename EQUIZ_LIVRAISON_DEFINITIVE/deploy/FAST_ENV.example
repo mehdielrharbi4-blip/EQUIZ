@@ -1,0 +1,12 @@
+# FAST indépendant uniquement. Ce fichier ne contient aucun secret réel.
+# Clé unifiée : secret du worker uniquement. Backend : les deux flags ci-dessous suffisent pour la délivrance depuis la banque.
+EQUIZ_FREELLMAPI_KEY=
+EQUIZ_FREE_ONLY_FREELLMAPI=1
+EQUIZ_LOGIC_API_ALLOW_COURSE=1
+# Local :
+EQUIZ_FAST_GATEWAY_URL=http://127.0.0.1:31415/v1
+# Cloud après configuration privée réelle uniquement :
+# EQUIZ_FAST_GATEWAY_URL=https://<nom-pc>.<tailnet>.ts.net/v1
+# EQUIZ_FAST_TAILSCALE_HOST=<nom-pc>.<tailnet>.ts.net
+# Proxy HTTP local tailscaled obligatoire : 127.0.0.1:1055 (aucun override).
+# R4 uses native auto; no pinned model.

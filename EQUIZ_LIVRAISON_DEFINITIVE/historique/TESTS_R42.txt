@@ -1,0 +1,37 @@
+test_capture_and_native_json (test_missing_source.MissingSourceTests.test_capture_and_native_json) ... ok
+test_diagnostics_on_wrong_shape (test_missing_source.MissingSourceTests.test_diagnostics_on_wrong_shape) ... ok
+test_explicit_source_takes_priority_and_invalid_not_repaired (test_missing_source.MissingSourceTests.test_explicit_source_takes_priority_and_invalid_not_repaired) ... ok
+test_missing_ambiguous_or_invalid_source (test_missing_source.MissingSourceTests.test_missing_ambiguous_or_invalid_source) ... ok
+test_ten_questions_without_source_field (test_missing_source.MissingSourceTests.test_ten_questions_without_source_field) ... ok
+test_all_formats_and_difficulties_passed_through (test_orientations.OrientationTests.test_all_formats_and_difficulties_passed_through) ... ok
+test_defaults_and_explicit_permissions (test_orientations.OrientationTests.test_defaults_and_explicit_permissions) ... ok
+test_disallowed_orientation_and_too_many (test_orientations.OrientationTests.test_disallowed_orientation_and_too_many) ... ok
+test_duplicate_text_across_groups_never_repeated_in_quiz (test_orientations.OrientationTests.test_duplicate_text_across_groups_never_repeated_in_quiz) ... ok
+test_historical_catalog_matches_prompt (test_orientations.OrientationTests.test_historical_catalog_matches_prompt) ... ok
+test_insufficient_mixed_reserve_no_partial_quiz (test_orientations.OrientationTests.test_insufficient_mixed_reserve_no_partial_quiz) ... ok
+test_mixed_selection_balanced_and_keys_valid (test_orientations.OrientationTests.test_mixed_selection_balanced_and_keys_valid) ... ok
+test_odd_count_distribution (test_orientations.OrientationTests.test_odd_count_distribution) ... ok
+test_one_call_per_lot_and_auto_classification (test_orientations.OrientationTests.test_one_call_per_lot_and_auto_classification) ... ok
+test_two_students_and_successive_quizzes (test_orientations.OrientationTests.test_two_students_and_successive_quizzes) ... ok
+test_duplicate_within (test_simple.Tests.test_duplicate_within) ... ok
+test_http_invalid (test_simple.Tests.test_http_invalid) ... ok
+test_multiple (test_simple.Tests.test_multiple) ... ok
+test_native_auto (test_simple.Tests.test_native_auto) ... ok
+test_quota502 (test_simple.Tests.test_quota502) ... ok
+test_reference (test_simple.Tests.test_reference) ... ok
+test_reserve_reuse (test_simple.Tests.test_reserve_reuse) ... ok
+test_shuffle_correct (test_simple.Tests.test_shuffle_correct) ... ok
+test_content_blocks (test_wire_r41.WireTests.test_content_blocks) ... ok
+test_empty_content (test_wire_r41.WireTests.test_empty_content) ... ok
+test_fence_with_preamble (test_wire_r41.WireTests.test_fence_with_preamble) ... ok
+test_invalid_source (test_wire_r41.WireTests.test_invalid_source) ... ok
+test_no_malformed_repair (test_wire_r41.WireTests.test_no_malformed_repair) ... ok
+test_number_reference (test_wire_r41.WireTests.test_number_reference) ... ok
+test_prompt_is_compact (test_wire_r41.WireTests.test_prompt_is_compact) ... ok
+test_think_and_array (test_wire_r41.WireTests.test_think_and_array) ... ok
+test_truncated (test_wire_r41.WireTests.test_truncated) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 0.008s
+
+OK
