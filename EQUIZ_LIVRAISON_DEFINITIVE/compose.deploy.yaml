@@ -1,0 +1,59 @@
+# Linux VM only. Loopback preserves the validated hard-coded gateway address.
+x-django: &django
+  image: equiz-django:local
+  build:
+    context: ./backend
+    dockerfile: Dockerfile.deploy
+  network_mode: host
+  restart: unless-stopped
+  env_file:
+    - ./backend/.env
+  environment:
+    DJANGO_SETTINGS_MODULE: config.settings_deploy
+    DJANGO_DEBUG: "False"
+    EQUIZ_DOMAIN: ${EQUIZ_DOMAIN:?set EQUIZ_DOMAIN}
+services:
+  freellmapi:
+    # Use an explicitly selected and verified image tag or digest, not auto-updates.
+    image: ${FREELLMAPI_IMAGE:?set an official image tag or digest}
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:31415:3001"
+    environment:
+      ENCRYPTION_KEY: ${FREELLMAPI_ENCRYPTION_KEY:?generate a stable key}
+      FREELLMAPI_HOST_BIND: "127.0.0.1"
+    volumes:
+      - router-data:/app/server/data
+  backend:
+    <<: *django
+    depends_on:
+      - freellmapi
+  worker:
+    <<: *django
+    command: ["python", "-u", "manage.py", "analyser_cours", "--watch", "--settings=config.settings_deploy"]
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.deploy
+      args:
+        NEXT_PUBLIC_SUPABASE_URL: ${NEXT_PUBLIC_SUPABASE_URL:?set Supabase URL}
+        NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:?set public key}
+        NEXT_PUBLIC_API_URL: https://${EQUIZ_DOMAIN:?set hostname}
+    network_mode: host
+    restart: unless-stopped
+    extra_hosts:
+      - "${EQUIZ_DOMAIN}:127.0.0.1"
+  caddy:
+    image: caddy:2-alpine
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      EQUIZ_DOMAIN: ${EQUIZ_DOMAIN:?set hostname}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+volumes:
+  router-data:
+  caddy-data:
+  caddy-config:

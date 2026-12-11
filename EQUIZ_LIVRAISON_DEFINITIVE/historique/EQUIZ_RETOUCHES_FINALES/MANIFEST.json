@@ -1,0 +1,130 @@
+{
+  "base_zip_sha256": "455d82dd088691a7bc6f76bdef264b465df18b3558ab417d75978faffaa2720e",
+  "files": [
+    {
+      "path": "backend/academics/assignment_views.py",
+      "before_sha256": "b263fa264a84d935d5bd2d81b8e9c37c323347a9b555a12652fbcc6404d6645a",
+      "after_sha256": "b8c6bd68ca06e066b3678b676c76053a11e91c91c8d998064f68e55bf8cf6243"
+    },
+    {
+      "path": "backend/academics/fast_bank.py",
+      "before_sha256": "22d5b4dacc9dcc92070c86119d015ed2d6675547ee406cb5b46d7efa062ae6fe",
+      "after_sha256": "6e4341886ff9fcada6d09225c1020621c5f8ea8a180c26098a5f7b53fb17e4ff"
+    },
+    {
+      "path": "backend/academics/fast_producer.py",
+      "before_sha256": "64536c484b10e97edb0d5084afa69a30743e39f174a15c09c0c00891b48c12e2",
+      "after_sha256": "fdc5e108cc4fff2906dfbd8e17d1dc38d1855bc1999f7f5016586b657dee7473"
+    },
+    {
+      "path": "backend/academics/fast_teacher_status.py",
+      "before_sha256": "121b24d162fda7695265afc3fbdedba14072ddea1460c668c6765022203fb6e3",
+      "after_sha256": "8d27d9dbee4c9db20da0173c90b2b0b0eeb8fdf6bde5bfd8ffe8299faf92e351"
+    },
+    {
+      "path": "backend/academics/management/commands/analyser_cours.py",
+      "before_sha256": "972ef22d441fc5319b919d39d78b530cab9a6ca805db764dad304f2cd4e2fae3",
+      "after_sha256": "0fbfe064fb80579bea5e5abb791225da5438886a7cc8c8a89609982001b04389"
+    },
+    {
+      "path": "backend/academics/reserve_simple.py",
+      "before_sha256": "584c071d12faf07753508d133c90bf8ccdf85b725200971ed36bc3bee41f59f0",
+      "after_sha256": "b74b210aff218e27efadfe45595feb15ea8d27009de1dee080cb42bb5aee3c18"
+    },
+    {
+      "path": "backend/academics/statistics_service.py",
+      "before_sha256": "17772460418256f8994c04ae1d150fc84725b07161a7fbbc11cebe0c0ee3f746",
+      "after_sha256": "2f44e8b36cf3e20c95f9562b788faa00d0a77cfc79d8001da34268b3263453ba"
+    },
+    {
+      "path": "backend/academics/statistics_views.py",
+      "before_sha256": "3f47642ab734f81a718832af42329c53406cf88847784d96898abd2aaaca4797",
+      "after_sha256": "f9b53969af294a393851fb41e422329cf84115dc00e93c22d53394fbe6a6bf32"
+    },
+    {
+      "path": "backend/academics/test_r42_reserve.py",
+      "before_sha256": "f0e73dc764f7a47d5395d7e6c68ae7f722941b36b196c5e49efe3d7849701fe4",
+      "after_sha256": "c0148e3fe612b9160639b947f2fc47a5d40051647a9ff2dfe646bee7a2b6a70d"
+    },
+    {
+      "path": "backend/equiz_logic_api/simple_quiz.py",
+      "before_sha256": "3a8f78e61fdda863891c5b8a8fbf9f1febc487b63e108f458c06da9e4eb8b0fb",
+      "after_sha256": "b29272847c2b77753d466081eb8805309e11f75a628daa957547f698ea70e5ad"
+    },
+    {
+      "path": "frontend/src/app/(auth)/student/page.test.tsx",
+      "before_sha256": "cea6ddb02d2e41bbc71ac9f594e3acdcffaf7994e0af9cb0c2b3377c33fae54d",
+      "after_sha256": "64b860c331c531a0b7fe66e11ec788f3c9ed2ae3c4a59bc9c626e197eac03e6f"
+    },
+    {
+      "path": "frontend/src/app/(auth)/teacher/page.test.tsx",
+      "before_sha256": "761a2f929709d35dacf164695ee995040eb277f632c0350278b3b11074e4a8e5",
+      "after_sha256": "e03d3a9fa5585ccde8cdb39e3e4b7f0a99a21d492baf4e089304d0349defcb9c"
+    },
+    {
+      "path": "frontend/src/app/fast-workspace.css",
+      "before_sha256": "3a6f0527378d5573bb459180851f3e83168728fd4b9d62ed379fe2cdf3a1f79a",
+      "after_sha256": "6932819314dee9f84ccea241b7c13de614b52e6faf7b4458bd7f8e4853d20423"
+    },
+    {
+      "path": "frontend/src/lib/context/AssignmentsPanel.tsx",
+      "before_sha256": "7ec4010634a90bdd5b59b2088f287f6c156f43d495711a422b99fe7eac148ba3",
+      "after_sha256": "53e9db293ffbe6b9c9cad7264e0f50473dcc939eaa7a6e2f25266cceefd099ff"
+    },
+    {
+      "path": "frontend/src/lib/context/ChapterDocuments.tsx",
+      "before_sha256": "a64be5017a7ae312a7c6f72337bf885ccc0e5389ddf6b910e3349f620b8c0042",
+      "after_sha256": "15ee8b42a4f569eea5b775ef193dd42d7834992105f5deac682218d8554c972f"
+    },
+    {
+      "path": "frontend/src/lib/context/ModuleWorkspace.tsx",
+      "before_sha256": "0b545b89064366b6eae1b265f665797725475524e3a1e047cebece45f4ad3615",
+      "after_sha256": "f895a94ba44806ec1c6ee7befe11550e10b09ec336b1e3c3a77087c8a70d79cb"
+    },
+    {
+      "path": "frontend/src/lib/context/ProfileBar.tsx",
+      "before_sha256": "886d361080fc3af151e9a175d07281bef816af9f287593add958b7a727d86c4c",
+      "after_sha256": "be097b80223260acdb06e3f62e9f4d7f98161aa3676704684d2b99c065c55b16"
+    },
+    {
+      "path": "frontend/src/lib/context/QuizChoice.tsx",
+      "before_sha256": null,
+      "after_sha256": "7254da5b6b12a06cc47ed7b94fe00ddfe4d4f081dd3a0ec8dfd348fb2ebe019d"
+    },
+    {
+      "path": "frontend/src/lib/context/QuizOrientations.tsx",
+      "before_sha256": "37f50c332f6e16ef35a039f9ff56787df1bb7f6f177b21ba8959b61de23bfafe",
+      "after_sha256": "63a7f51ed333286470cc3007e8643e3e9fa1e7311c4ee206b79d275cd32add94"
+    },
+    {
+      "path": "frontend/src/lib/context/QuizWorkspace.test.tsx",
+      "before_sha256": "129c07d5dbd41be2cc218cd969964ed4043c7fb836bd5ed697c506546245059a",
+      "after_sha256": "a3a7d963cd607cec169bf292a8fc91890876140d3e92f6fec3bd1680e2a6cb05"
+    },
+    {
+      "path": "frontend/src/lib/context/QuizWorkspace.tsx",
+      "before_sha256": "26e49016291aea60313615eccd5680ac12b46379e35eb39d08fe5b63c8a4d1f7",
+      "after_sha256": "78306767750e1164648543efa27cbec57a8d6590ea54c232f1351c440536fcf8"
+    },
+    {
+      "path": "frontend/src/lib/context/RoleDashboard.tsx",
+      "before_sha256": "16fa888f090decb5ab08d7350b867bf668b691be6d824f9fbe1b53008d5f3f1f",
+      "after_sha256": "c09a6ea9ee0f7067c1b6b55057de3b3e9144f11a50a985ce1b8c5f0baf9274dc"
+    },
+    {
+      "path": "frontend/src/lib/context/StatisticsReports.tsx",
+      "before_sha256": "21642188eb63707b11fed63c94881c878f91bb16be4f756c1dfba066e877c488",
+      "after_sha256": "b6d8e6bc67a4c8d27da51203ace40843b1c98b4eb0d00c05cac681a6d33c8aa3"
+    },
+    {
+      "path": "frontend/src/lib/context/quiz-generation.ts",
+      "before_sha256": "b5778f1b7edd769b703162e08e4815c802e630c9142826a373da3c0332041d50",
+      "after_sha256": "5ed0c2b827f479aedef25d976e0572fcf91d3dc978f406885b013e8d1e0b9a0e"
+    },
+    {
+      "path": "tests_r4/test_final_retouches.py",
+      "before_sha256": null,
+      "after_sha256": "cc2f3cb42b8fde48de1d795c2a15240dd6e43dd0901fe25d408000ef87c46cfb"
+    }
+  ]
+}
