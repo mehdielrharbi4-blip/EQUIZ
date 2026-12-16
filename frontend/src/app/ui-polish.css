@@ -1,0 +1,151 @@
+﻿/* ==========================================================================
+   E-QUIZ UI POLISH (Boutons PDF, Selects, Logo stable, Fluidité)
+   ========================================================================== */
+
+/* --- 1. Ligne PDF : titre à gauche, boutons Consulter / Télécharger à droite --- */
+.eq-doc-row,
+.eq-document-item,
+.eq-chapter-doc-item {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 1rem !important;
+  flex-wrap: wrap !important;
+}
+
+.eq-doc-actions,
+.eq-document-actions,
+.eq-chapter-doc-actions {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+  width: auto !important;
+  flex: 0 0 auto !important;
+}
+
+.eq-doc-actions button,
+.eq-doc-actions a,
+.eq-document-actions button,
+.eq-document-actions a {
+  width: auto !important;
+  min-width: 112px !important;
+  padding: 0.5rem 1rem !important;
+  border-radius: 10px !important;
+  font-size: 0.875rem !important;
+  font-weight: 500 !important;
+  white-space: nowrap !important;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.12s ease !important;
+}
+
+.eq-doc-actions button:active,
+.eq-document-actions button:active {
+  transform: scale(0.98);
+}
+
+@media (max-width: 640px) {
+  .eq-doc-row,
+  .eq-document-item,
+  .eq-chapter-doc-item {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+  .eq-doc-actions,
+  .eq-document-actions {
+    width: 100% !important;
+  }
+  .eq-doc-actions button,
+  .eq-doc-actions a,
+  .eq-document-actions button,
+  .eq-document-actions a {
+    flex: 1 1 50% !important;
+  }
+}
+
+/* --- 2. Selects fluides et arrondis (fin des bordures angulaires) --- */
+select,
+.eq-select {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  border-radius: 12px !important;
+  border: 1px solid #cbd5e1 !important;
+  background-color: #ffffff !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%231e3a8a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 0.85rem center !important;
+  background-size: 16px 16px !important;
+  padding: 0.65rem 2.5rem 0.65rem 0.95rem !important;
+  font-size: 0.925rem !important;
+  line-height: 1.4 !important;
+  color: #0f172a !important;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease !important;
+  cursor: pointer;
+}
+
+select:focus,
+.eq-select:focus {
+  outline: none !important;
+  border-color: #2563eb !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16) !important;
+}
+
+select option {
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+}
+
+/* --- 3. Barre bleue : logo stable dès le 1er rendu (évite "EQUIZ" puis logo) --- */
+header img[src*="emines"],
+header img[src*="logo"],
+.eq-brand img,
+.eq-sidebar-brand img {
+  display: inline-block !important;
+  width: auto !important;
+  height: 32px !important;
+  min-width: 32px !important;
+  flex-shrink: 0 !important;
+  object-fit: contain !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.eq-brand,
+.eq-sidebar-brand {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.6rem !important;
+  min-height: 36px !important;
+}
+
+/* --- 4. Fluidité de chargement et transitions de contenu --- */
+@keyframes eqFadeInSoft {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+main,
+[role="tabpanel"],
+.eq-panel,
+.eq-card {
+  animation: eqFadeInSoft 0.22s ease-out both;
+}
+
+@keyframes eqShimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.eq-skeleton {
+  background: linear-gradient(90deg, #eff6ff 25%, #dbeafe 50%, #eff6ff 75%);
+  background-size: 200% 100%;
+  animation: eqShimmer 1.4s ease-in-out infinite;
+  border-radius: 10px;
+}

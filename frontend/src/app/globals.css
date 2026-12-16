@@ -1427,3 +1427,6 @@ nav:not(.eq-brand) img[src*="logo_emines"] {
 .eq-module-settings .eq-choice-legend {
   padding-bottom: 1.25rem !important;
 }
+
+@import './ui-polish.css';
+
