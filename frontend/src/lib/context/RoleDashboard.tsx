@@ -2,7 +2,7 @@
 import {NotificationBell} from "./NotificationBell"
 
 import { StatisticsPanel, ReportsPanel } from "./StatisticsReports"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import Image from "next/image"
 import { LogoutForm } from "./LogoutForm"
 import { SessionLoading } from "./SessionLoading"
@@ -205,4 +205,5 @@ export function RoleDashboard({ role, initialSection = "dashboard" }: { role: Ro
     </main>
   )
 }
+
 
