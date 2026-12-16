@@ -1,0 +1,19 @@
+name: equiz-local
+services:
+  postgres:
+    image: pgvector/pgvector:0.8.2-pg17
+    environment:
+      POSTGRES_DB: ${DB_NAME:-equiz}
+      POSTGRES_USER: ${DB_USER:-equiz}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Configurez DB_PASSWORD dans backend/.env}
+    ports:
+      - "127.0.0.1:${DB_PORT:-55432}:5432"
+    volumes:
+      - equiz_local_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  equiz_local_data:

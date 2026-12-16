@@ -1,36 +1,9 @@
-# Secrets et configuration locale
-.env
-.env.*
-!.env.example
-
-# Next.js et Node.js
-node_modules/
+﻿node_modules/
 .next/
-out/
-dist/
-*.tsbuildinfo
-
-# Python et Django
-.venv/
-venv/
+.env
+.env.local
 __pycache__/
 *.pyc
-.pytest_cache/
-.ruff_cache/
+venv/
+.venv/
 db.sqlite3
-media/
-staticfiles/
-
-# Fichiers temporaires
-*.log
-*.tmp
-.DS_Store
-Thumbs.db
-
-# Configuration locale des editeurs
-.vscode/
-.idea/
-
-# Documents et donnees locales
-uploads/
-storage/
