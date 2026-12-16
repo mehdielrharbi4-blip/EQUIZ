@@ -1,4 +1,4 @@
-from django.urls import path
+﻿from django.urls import path
 from .views import AdminPromotionsView
 from .module_views import (
     TeacherPromotionsView, TeacherModulesView, TeacherModuleArchiveView, TeacherModuleTypesView,
@@ -23,8 +23,10 @@ from .report_views import ReportsView, AdminReportsView, AdminReportDetailView, 
 from .notification_views import NotificationsView
 
 from .assignment_views import TeacherAssignments, TeacherAssignmentDetail, StudentAssignments, StudentAssignmentDetail
+from .ai_views import ai_synthesis_view
 
 urlpatterns = [
+    path("ai/synthesis/", ai_synthesis_view, name="ai-synthesis"),
     path("notifications/",NotificationsView.as_view()),
     path("teacher/reports/",TeacherReportsView.as_view()),
     path("teacher/assignments/",TeacherAssignments.as_view()),
@@ -68,3 +70,4 @@ urlpatterns = [
     path("student/modules/<uuid:module_id>/chapters/<uuid:chapter_id>/documents/", StudentDocumentsView.as_view(), name="student-documents"),
     path("student/modules/<uuid:module_id>/chapters/<uuid:chapter_id>/documents/<uuid:document_id>/file/", StudentDocumentFileView.as_view(), name="student-document-file"),
 ]
+
