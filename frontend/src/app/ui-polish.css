@@ -1,35 +1,40 @@
 ﻿/* ==========================================================================
-   E-QUIZ UI POLISH (Boutons PDF, Selects, Logo stable, Fluidité)
+   E-QUIZ UI POLISH DEFINITIF (Vraies classes: .eq-document-row, .v8-actions, .eq-brand-emblem)
    ========================================================================== */
 
-/* --- 1. Ligne PDF : titre à gauche, boutons Consulter / Télécharger à droite --- */
-.eq-doc-row,
-.eq-document-item,
-.eq-chapter-doc-item {
+/* --- 1. Boutons PDF alignés proprement à droite du nom du fichier --- */
+.eq-document-row {
   display: flex !important;
   flex-direction: row !important;
   align-items: center !important;
   justify-content: space-between !important;
   gap: 1rem !important;
   flex-wrap: wrap !important;
+  padding: 0.9rem 1rem !important;
+  border-radius: 14px !important;
 }
 
-.eq-doc-actions,
-.eq-document-actions,
-.eq-chapter-doc-actions {
+.eq-document-row > p {
+  margin: 0 !important;
+  flex: 1 1 260px !important;
+  min-width: 0 !important;
+  line-height: 1.45 !important;
+}
+
+.eq-document-row .v8-actions {
   display: flex !important;
   flex-direction: row !important;
   align-items: center !important;
+  justify-content: flex-end !important;
   gap: 0.5rem !important;
   width: auto !important;
   flex: 0 0 auto !important;
+  margin-top: 0 !important;
 }
 
-.eq-doc-actions button,
-.eq-doc-actions a,
-.eq-document-actions button,
-.eq-document-actions a {
+.eq-document-row .v8-actions > button {
   width: auto !important;
+  flex: 0 0 auto !important;
   min-width: 112px !important;
   padding: 0.5rem 1rem !important;
   border-radius: 10px !important;
@@ -39,33 +44,26 @@
   transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.12s ease !important;
 }
 
-.eq-doc-actions button:active,
-.eq-document-actions button:active {
+.eq-document-row .v8-actions > button:active {
   transform: scale(0.98);
 }
 
 @media (max-width: 640px) {
-  .eq-doc-row,
-  .eq-document-item,
-  .eq-chapter-doc-item {
+  .eq-document-row {
     flex-direction: column !important;
     align-items: stretch !important;
   }
-  .eq-doc-actions,
-  .eq-document-actions {
+  .eq-document-row .v8-actions {
     width: 100% !important;
+    justify-content: stretch !important;
   }
-  .eq-doc-actions button,
-  .eq-doc-actions a,
-  .eq-document-actions button,
-  .eq-document-actions a {
+  .eq-document-row .v8-actions > button {
     flex: 1 1 50% !important;
   }
 }
 
-/* --- 2. Selects fluides et arrondis (fin des bordures angulaires) --- */
-select,
-.eq-select {
+/* --- 2. Selects arrondis et fluides --- */
+select {
   appearance: none !important;
   -webkit-appearance: none !important;
   -moz-appearance: none !important;
@@ -84,68 +82,39 @@ select,
   cursor: pointer;
 }
 
-select:focus,
-.eq-select:focus {
+select:focus {
   outline: none !important;
   border-color: #2563eb !important;
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16) !important;
 }
 
-select option {
-  padding: 0.5rem 0.75rem;
-  border-radius: 8px;
+/* --- 3. Logo stable dans la barre bleue (évite le saut E-QUIZ -> logo) --- */
+.eq-brand-header {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.75rem !important;
+  min-height: 44px !important;
 }
 
-/* --- 3. Barre bleue : logo stable dès le 1er rendu (évite "EQUIZ" puis logo) --- */
-header img[src*="emines"],
-header img[src*="logo"],
-.eq-brand img,
-.eq-sidebar-brand img {
+.eq-brand-emblem {
   display: inline-block !important;
+  height: 36px !important;
   width: auto !important;
-  height: 32px !important;
-  min-width: 32px !important;
+  min-width: 36px !important;
   flex-shrink: 0 !important;
   object-fit: contain !important;
   opacity: 1 !important;
   visibility: visible !important;
 }
 
-.eq-brand,
-.eq-sidebar-brand {
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 0.6rem !important;
-  min-height: 36px !important;
-}
-
-/* --- 4. Fluidité de chargement et transitions de contenu --- */
+/* --- 4. Transition douce au changement de vue --- */
 @keyframes eqFadeInSoft {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 main,
-[role="tabpanel"],
-.eq-panel,
-.eq-card {
-  animation: eqFadeInSoft 0.22s ease-out both;
-}
-
-@keyframes eqShimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
-}
-
-.eq-skeleton {
-  background: linear-gradient(90deg, #eff6ff 25%, #dbeafe 50%, #eff6ff 75%);
-  background-size: 200% 100%;
-  animation: eqShimmer 1.4s ease-in-out infinite;
-  border-radius: 10px;
+.eq-recent-workspace,
+.v8-card {
+  animation: eqFadeInSoft 0.2s ease-out both;
 }
