@@ -90,6 +90,7 @@ function NavIcon({section}:{section:Section}) {
 export function RoleDashboard({ role, initialSection = "dashboard" }: { role: Role; initialSection?: Section }) {
   const { user, loading } = useAuth()
   const [section, setSection] = useState<Section>(initialSection)
+  const [navReady, setNavReady] = useState(false)
   const [quizBusy,setQuizBusy]=useState(false)
   const [reportInbox,setReportInbox]=useState(false)
   const [moduleId, setModuleId] = useState<string | undefined>(undefined)
@@ -99,7 +100,7 @@ export function RoleDashboard({ role, initialSection = "dashboard" }: { role: Ro
     if (typeof window === "undefined") return
     const key = `equiz:nav:${role}`
     const params = new URLSearchParams(window.location.search)
-    const savedRaw = window.sessionStorage.getItem(key)
+    const savedRaw = window.localStorage.getItem(key)
     const saved = savedRaw ? (JSON.parse(savedRaw) as { section?: Section; moduleId?: string; chapterId?: string }) : null
     const nextSection = (params.get("section") as Section | null) ?? saved?.section
     const nextModule = params.get("module") ?? saved?.moduleId
@@ -107,6 +108,7 @@ export function RoleDashboard({ role, initialSection = "dashboard" }: { role: Ro
     if (nextSection) setSection(nextSection)
     if (nextModule) setModuleId(nextModule)
     if (nextChapter) setChapterId(nextChapter)
+    setNavReady(true)
 
     const onPopState = () => {
       const p = new URLSearchParams(window.location.search)
@@ -124,7 +126,7 @@ export function RoleDashboard({ role, initialSection = "dashboard" }: { role: Ro
     setChapterId(chapter)
     setSection(next)
     if (typeof window !== "undefined") {
-      window.sessionStorage.setItem(`equiz:nav:${role}`, JSON.stringify({ section: next, moduleId: id, chapterId: chapter }))
+      window.localStorage.setItem(`equiz:nav:${role}`, JSON.stringify({ section: next, moduleId: id, chapterId: chapter }))
       const url = new URL(window.location.href)
       url.searchParams.set("section", String(next))
       if (id) url.searchParams.set("module", id); else url.searchParams.delete("module")
@@ -135,7 +137,7 @@ export function RoleDashboard({ role, initialSection = "dashboard" }: { role: Ro
     document.body.scrollTop = 0
   }
   const quizOpen=role==="STUDENT"&&["quizHome","quiz","assignments"].includes(section)
-  if (loading) return <SessionLoading />
+  if (loading || !navReady) return <SessionLoading />
   if (!user || user.role !== role) {
     return <p role="alert">{t("ui.session_changed")}</p>
   }
@@ -205,5 +207,6 @@ export function RoleDashboard({ role, initialSection = "dashboard" }: { role: Ro
     </main>
   )
 }
+
 
 
