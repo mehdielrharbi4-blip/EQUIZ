@@ -17,8 +17,11 @@ class NotificationsView(ModuleBase):
     def get(self,request):
         u=request.user
         events=[]
-        def add(key, title, message, section, stamp):
-            events.append((stamp,dict(id=key,title=title,message=message,section=section)))
+        def add(key, title, message, section, stamp, meta=None):
+            item = dict(id=key, title=title, message=message, section=section)
+            if meta:
+                item.update(meta)
+            events.append((stamp, item))
         if u.role=='ADMIN':
             for r in SiteReport.objects.filter(status__in=('NEW','IN_PROGRESS')).exclude(reason='PEDAGOGICAL').order_by('-created_at')[:100]:
                 add(f'report:{r.pk}:{r.status}', 'Signalement à traiter',r.get_reason_display(), 'reports',r.created_at)
@@ -28,10 +31,10 @@ class NotificationsView(ModuleBase):
                 date_archivage__isnull=True,chapitre__date_archivage__isnull=True)
                 .select_related('chapitre__module').defer('pages').order_by('-date_creation','-pk')[:100])
             for d in docs:
-                add(f'doc:{d.pk}','Document pédagogique déposé',f'{d.chapitre.module.titre} · {d.nom}','modules',d.date_creation)
+                add(f'doc:{d.pk}','Document pédagogique déposé',f'{d.chapitre.module.titre} · {d.nom}','modules',d.date_creation,{'module_id':str(d.chapitre.module_id),'chapter_id':str(d.chapitre_id),'document_id':str(d.pk)})
             for a in assignments_for(u).filter(published=True).defer('config','questions').order_by('-created_at','-pk')[:100]:
                 # Publication is the condition for displaying the event. No invented publication timestamp.
-                add(f'assignment:{a.pk}','Devoir publié',f'{a.module.titre} · {a.title}','assignments',a.created_at)
+                add(f'assignment:{a.pk}','Devoir publié',f'{a.module.titre} · {a.title}','assignments',a.created_at,{'module_id':str(a.module_id),'assignment_id':str(a.pk)})
             if u.role=='TEACHER':
                 for r in teacher_reports(u).filter(status__in=('NEW','IN_PROGRESS')).select_related('attempt__module','module').order_by('-created_at','-pk')[:100]:
                     add(f'course-report:{r.pk}:{r.status}','Signalement pédagogique',(r.module.titre if r.module_id else r.attempt.module.titre),'reports',r.created_at)

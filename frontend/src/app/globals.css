@@ -656,7 +656,7 @@ body { margin:0; background:var(--eq-bg); color:var(--eq-fg); }
   text-align: center !important;
 }
 
-/* --- Séparateur fluide entre logo EMINES et E-QUIZ dans la sidebar --- */
+/* --- Sï¿½parateur fluide entre logo EMINES et E-QUIZ dans la sidebar --- */
 aside img[src*="logo_emines"],
 nav img[src*="logo_emines"] {
   padding-right: 0.85rem !important;
@@ -667,7 +667,7 @@ nav img[src*="logo_emines"] {
   object-fit: contain !important;
 }
 
-/* --- Restauration du logo EMINES centré sur /login --- */
+/* --- Restauration du logo EMINES centrï¿½ sur /login --- */
 .eq-brand img[src*="logo_emines"],
 .eq-brand-header img[src*="logo_emines"] {
   padding-right: 0 !important;
@@ -677,7 +677,7 @@ nav img[src*="logo_emines"] {
   height: auto !important;
 }
 
-/* --- Séparateur vertical fluide UNIQUEMENT dans la sidebar interne --- */
+/* --- Sï¿½parateur vertical fluide UNIQUEMENT dans la sidebar interne --- */
 aside:not(.eq-brand) img[src*="logo_emines"],
 nav:not(.eq-brand) img[src*="logo_emines"] {
   padding-right: 0.85rem !important;
@@ -688,7 +688,7 @@ nav:not(.eq-brand) img[src*="logo_emines"] {
   object-fit: contain !important;
 }
 
-/* --- Réduction légère du logo EMINES sur /login --- */
+/* --- Rï¿½duction lï¿½gï¿½re du logo EMINES sur /login --- */
 .eq-brand img[src*="logo_emines"],
 .eq-brand-header img[src*="logo_emines"] {
   max-width: 190px !important;
@@ -696,13 +696,13 @@ nav:not(.eq-brand) img[src*="logo_emines"] {
   height: auto !important;
 }
 
-/* --- Allègement des traits séparateurs rigides --- */
+/* --- Allï¿½gement des traits sï¿½parateurs rigides --- */
 .v8-workspace > .v8-header,
 .v8-header {
   border-bottom: none !important;
 }
 
-/* --- Boutons retour et fil d'Ariane avec flèche --- */
+/* --- Boutons retour et fil d'Ariane avec flï¿½che --- */
 .eq-back-arrow {
   display: inline-block;
   margin-right: 0.35rem;
@@ -731,7 +731,7 @@ button:hover .eq-back-arrow {
   background: rgba(29, 78, 216, 0.14);
 }
 
-/* --- Barre de recherche fluide & cadre sélection profs / élèves --- */
+/* --- Barre de recherche fluide & cadre sï¿½lection profs / ï¿½lï¿½ves --- */
 .eq-people-picker {
   border: 1px solid #e2e8f0 !important;
   border-radius: 14px !important;
@@ -822,7 +822,7 @@ button:hover .eq-back-arrow {
   background: #f1f5f9;
 }
 
-/* --- État vide encadré dans la Banque de questions --- */
+/* --- ï¿½tat vide encadrï¿½ dans la Banque de questions --- */
 .eq-bank-empty {
   margin-top: 1rem;
   padding: 2rem 1.5rem;
@@ -851,7 +851,7 @@ button:hover .eq-back-arrow {
   color: #64748b;
 }
 
-/* --- Paramètres du module : séparation en 2 blocs --- */
+/* --- Paramï¿½tres du module : sï¿½paration en 2 blocs --- */
 .eq-settings-split {
   display: flex;
   flex-direction: column;
@@ -898,7 +898,7 @@ button:hover .eq-back-arrow {
   background: #e0e7ff !important;
 }
 
-/* --- 2. Sidebar : EMINES | E-QUIZ centrés avec un trait vertical fin --- */
+/* --- 2. Sidebar : EMINES | E-QUIZ centrï¿½s avec un trait vertical fin --- */
 aside:not(.eq-brand) .eq-sidebar-brand,
 aside:not(.eq-brand) > div:first-child,
 nav:not(.eq-brand) .eq-sidebar-brand {
@@ -942,7 +942,7 @@ nav:not(.eq-brand) img[src*="logo_emines"] {
   box-shadow: 0 0 0 3px rgba(148, 163, 184, 0.25) !important;
 }
 
-/* --- Sidebar : EMINES | E-QUIZ centrés avec trait vertical fin --- */
+/* --- Sidebar : EMINES | E-QUIZ centrï¿½s avec trait vertical fin --- */
 .eq-sidebar .eq-sidebar-head.eq-home-logo {
   display: flex !important;
   align-items: center !important;
@@ -967,7 +967,7 @@ nav:not(.eq-brand) img[src*="logo_emines"] {
   line-height: 1 !important;
 }
 
-/* --- Traits séparateurs : garder sous le titre principal, retirer sous "Chapitres existants" --- */
+/* --- Traits sï¿½parateurs : garder sous le titre principal, retirer sous "Chapitres existants" --- */
 .v8-workspace > .v8-header {
   border-bottom: 1px solid #e2e8f0 !important;
   padding-bottom: 0.85rem !important;
@@ -979,13 +979,13 @@ nav:not(.eq-brand) img[src*="logo_emines"] {
   border-bottom: none !important;
 }
 
-/* --- Agrandissement léger du logo EMINES dans la sidebar --- */
+/* --- Agrandissement lï¿½ger du logo EMINES dans la sidebar --- */
 .eq-sidebar .eq-sidebar-head.eq-home-logo img {
   height: 50px !important;
   max-width: 135px !important;
 }
 
-/* --- Section Signalements : alignement et lisibilité --- */
+/* --- Section Signalements : alignement et lisibilitï¿½ --- */
 .eq-report-form {
   display: flex;
   flex-direction: column;
@@ -1023,7 +1023,7 @@ nav:not(.eq-brand) img[src*="logo_emines"] {
   margin-bottom: 0.25rem;
 }
 
-/* --- État vide encadré dans Statistiques (Enseignant) --- */
+/* --- ï¿½tat vide encadrï¿½ dans Statistiques (Enseignant) --- */
 .eq-stats-empty {
   margin-top: 0.75rem;
   padding: 2.5rem 1.5rem;
@@ -1087,7 +1087,7 @@ nav:not(.eq-brand) img[src*="logo_emines"] {
   transform: translateY(-1px);
 }
 
-/* --- Sélecteur fluide & arrondi (remplace le <select> angulaire Windows) --- */
+/* --- Sï¿½lecteur fluide & arrondi (remplace le <select> angulaire Windows) --- */
 .eq-custom-select {
   position: relative;
   width: 100%;
@@ -1170,7 +1170,7 @@ nav:not(.eq-brand) img[src*="logo_emines"] {
   font-weight: 600;
 }
 
-/* --- Champ de date esthétique (garde le calendrier natif, masque jj/mm/aaaa) --- */
+/* --- Champ de date esthï¿½tique (garde le calendrier natif, masque jj/mm/aaaa) --- */
 .eq-date-field {
   position: relative;
   display: flex;
@@ -1211,7 +1211,7 @@ nav:not(.eq-brand) img[src*="logo_emines"] {
   cursor: pointer;
 }
 
-/* --- Calendrier personnalisé fluide & arrondi (remplace le calendrier Windows) --- */
+/* --- Calendrier personnalisï¿½ fluide & arrondi (remplace le calendrier Windows) --- */
 .eq-date-wrap {
   position: relative;
   width: 100%;
@@ -1334,7 +1334,7 @@ nav:not(.eq-brand) img[src*="logo_emines"] {
   background: #eff6ff;
 }
 
-/* --- Paramètres du module : espacement réduit, titres harmonisés et trait séparateur --- */
+/* --- Paramï¿½tres du module : espacement rï¿½duit, titres harmonisï¿½s et trait sï¿½parateur --- */
 .eq-module-settings > .v8-header {
   margin-bottom: 0.75rem !important;
   padding-bottom: 0.6rem !important;
@@ -1357,7 +1357,7 @@ nav:not(.eq-brand) img[src*="logo_emines"] {
   border-top: 1px solid #e2e8f0 !important;
 }
 
-/* --- Un seul trait séparateur (supprimer le doublon sur le .eq-membership imbriqué) --- */
+/* --- Un seul trait sï¿½parateur (supprimer le doublon sur le .eq-membership imbriquï¿½) --- */
 .eq-module-settings .eq-membership {
   margin-top: 1.5rem !important;
   padding-top: 1.5rem !important;
@@ -1369,7 +1369,7 @@ nav:not(.eq-brand) img[src*="logo_emines"] {
   border-top: none !important;
 }
 
-/* --- Même espace entre titre et contenu pour Orientations pédagogiques et Mode d'affectation --- */
+/* --- Mï¿½me espace entre titre et contenu pour Orientations pï¿½dagogiques et Mode d'affectation --- */
 .eq-module-settings .eq-choice-legend,
 .eq-module-settings .eq-field-label {
   margin-bottom: 0.75rem !important;
@@ -1378,7 +1378,7 @@ nav:not(.eq-brand) img[src*="logo_emines"] {
   margin-top: 0 !important;
 }
 
-/* --- Rythme vertical uniforme dans Paramètres du module --- */
+/* --- Rythme vertical uniforme dans Paramï¿½tres du module --- */
 .eq-module-settings .eq-choice-legend,
 .eq-module-settings .eq-field-label {
   margin-top: 0 !important;
@@ -1411,7 +1411,7 @@ nav:not(.eq-brand) img[src*="logo_emines"] {
   margin-bottom: 0.75rem !important;
 }
 
-/* Trait séparateur unique avec espacement symétrique */
+/* Trait sï¿½parateur unique avec espacement symï¿½trique */
 .eq-module-settings .eq-membership {
   margin-top: 1.5rem !important;
   padding-top: 1.5rem !important;
@@ -1423,10 +1423,279 @@ nav:not(.eq-brand) img[src*="logo_emines"] {
   border-top: none !important;
 }
 
-/* --- Décaler uniquement "Orientations pédagogiques" de sa première case --- */
+/* --- Dï¿½caler uniquement "Orientations pï¿½dagogiques" de sa premiï¿½re case --- */
 .eq-module-settings .eq-choice-legend {
   padding-bottom: 1.25rem !important;
 }
 
 @import './ui-polish.css';
 
+
+
+/* eq-smooth-summary */
+details > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+details > summary::marker {
+  display: none;
+  content: "";
+}
+details > summary::after {
+  content: "";
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 16px 16px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+details[open] > summary::after {
+  transform: rotate(180deg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+
+/* eq-smooth-notifications */
+.eq-notification-panel {
+  border-radius: 16px !important;
+  padding: 12px !important;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12) !important;
+  border: 1px solid #e2e8f0 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.eq-notif-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 2px 4px 6px;
+  border-bottom: 1px solid #f1f5f9;
+}
+.eq-notif-head h3 {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+.eq-notif-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.eq-notif-readall {
+  background: transparent;
+  border: none;
+  padding: 4px 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #2563eb;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.eq-notif-readall:hover {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+.eq-notif-close {
+  background: transparent;
+  border: none;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  color: #64748b;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.eq-notif-close:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+.eq-notification-row {
+  border-radius: 12px !important;
+  padding: 11px 13px !important;
+  margin: 0 !important;
+  border: 1px solid #e2e8f0 !important;
+  background: #ffffff !important;
+  text-align: left !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03) !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease !important;
+}
+.eq-notification-row[data-unread="true"] {
+  background: #f8fbff !important;
+  border: 1px solid #dbeafe !important;
+  border-left: 1px solid #dbeafe !important;
+}
+.eq-notification-row:hover {
+  background: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+}
+
+/* fix-pending-sidebar */
+.eq-shell-pending .eq-sidebar-pending {
+  background: #0f294a !important;
+  color: #ffffff !important;
+}
+.eq-shell-pending .eq-sidebar-head.eq-home-logo {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 10px !important;
+  color: #ffffff !important;
+}
+.eq-shell-pending .eq-sidebar-head.eq-home-logo img {
+  object-fit: contain !important;
+}
+
+/* no-flicker-shell */
+.eq-shell-pending {
+  opacity: 1 !important;
+  animation: none !important;
+}
+.eq-shell-pending .eq-sidebar-pending {
+  background: #0f294a !important;
+  opacity: 1 !important;
+  animation: none !important;
+}
+.eq-shell-pending .eq-sidebar-head.eq-home-logo,
+.eq-shell-pending .eq-sidebar-head.eq-home-logo img,
+.eq-shell-pending .eq-sidebar-head.eq-home-logo span {
+  opacity: 1 !important;
+  animation: none !important;
+  transition: none !important;
+  color: #ffffff !important;
+}
+.eq-session-exit .eq-brand,
+.eq-session-exit .eq-brand * {
+  opacity: 1 !important;
+  animation: none !important;
+  transition: none !important;
+}
+
+/* fix-exit-solid */
+.eq-session-exit,
+.eq-session-exit .eq-brand,
+.eq-session-exit .eq-auth-main,
+.eq-session-exit .eq-auth-card {
+  opacity: 1 !important;
+  filter: none !important;
+  animation: none !important;
+  transition: none !important;
+}
+.eq-session-exit .eq-brand > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* zero-jump-branding */
+.eq-brand,
+.eq-brand *,
+.eq-brand-logo,
+.eq-brand-logo::before,
+.eq-brand-logo::after,
+.eq-sidebar,
+.eq-sidebar-pending,
+.eq-sidebar-head,
+.eq-sidebar-head * {
+  animation: none !important;
+  transition: none !important;
+}
+
+.eq-shell-pending,
+.eq-shell-pending .eq-main,
+.eq-shell-pending .eq-sidebar-pending {
+  opacity: 1 !important;
+  animation: none !important;
+  transition: none !important;
+}
+
+.eq-shell-pending .eq-sidebar-pending,
+.eq-sidebar {
+  background: #0f294a !important;
+}
+
+.eq-brand-logo {
+  min-height: 1em;
+}
+
+/* exact-login-brand */
+.eq-brand-header,
+.eq-brand-emblem,
+.eq-brand-divider {
+  opacity: 1 !important;
+  animation: none !important;
+  transition: none !important;
+}
+
+
+
+/* smooth-fade-transition */
+@keyframes eqSoftFade {
+  from {
+    opacity: 0.92;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.eq-page-transition {
+  animation: eqSoftFade 180ms ease-out !important;
+  transform: none !important;
+}
+
+.eq-login,
+.eq-session-exit {
+  animation: eqSoftFade 160ms ease-out !important;
+}
+
+.eq-brand,
+.eq-brand-header,
+.eq-brand-emblem,
+.eq-brand-divider,
+.eq-brand-logo,
+.eq-sidebar,
+.eq-sidebar-pending,
+.eq-sidebar-head,
+.eq-sidebar-head img {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+/* smooth-login-entry */
+.eq-shell-pending {
+  animation: eqSoftFade 180ms ease-out !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+.eq-shell-pending .eq-main,
+.eq-shell-pending .eq-content {
+  animation: eqSoftFade 180ms ease-out !important;
+  transform: none !important;
+}
+
+/* EmpÃªche tout dÃ©calage vertical pendant le chargement du contenu initial */
+.eq-content {
+  min-height: calc(100vh - 64px);
+}

@@ -1,4 +1,5 @@
 "use client"
+import { EqSelect } from "@/components/ui/EqSelect"
 
 import { useEffect, useRef, useState } from "react"
 import type { FormEvent } from "react"
@@ -168,8 +169,8 @@ export function AdminUsers({ token }: { token: string }) {
       <div className="eq-feature space-y-4">
         <form className="eq-user-form" onSubmit={search}>
           <label>{text.search}<input value={q} maxLength={150} onChange={e => setQ(e.target.value)} /></label>
-          <label>{text.role}<select value={role} onChange={e => setRole(e.target.value)}><option value="">{text.all}</option>{roles.map(r => <option key={r} value={r}>{text[r]}</option>)}</select></label>
-          <label>{text.status}<select value={status} onChange={e => setStatus(e.target.value)}><option value="">{text.all}</option>{statuses.map(s => <option key={s} value={s}>{text[s]}</option>)}</select></label>
+          <label>{text.role}<EqSelect value={role} onChange={e => setRole(e.target.value)}><option value="">{text.all}</option>{roles.map(r => <option key={r} value={r}>{text[r]}</option>)}</EqSelect></label>
+          <label>{text.status}<EqSelect value={status} onChange={e => setStatus(e.target.value)}><option value="">{text.all}</option>{statuses.map(s => <option key={s} value={s}>{text[s]}</option>)}</EqSelect></label>
           <button className="eq-user-secondary" type="submit">{text.filter}</button>
         </form>
         {!current ? <WorkspaceLoading label={text.loading} compact /> : !data ? <p role="alert">{text.error}</p> : data.results.length === 0 ? <p>{text.empty}</p> : (
@@ -206,7 +207,7 @@ export function AdminUsers({ token }: { token: string }) {
           <label>{text.password}<input type="password" autoComplete="new-password" dir="ltr" required minLength={12} maxLength={72} value={password} onChange={e => setPassword(e.target.value)} /></label>
           <label>{text.confirm}<input type="password" autoComplete="new-password" dir="ltr" required minLength={12} maxLength={72} value={confirm} onChange={e => setConfirm(e.target.value)} /></label>
           <p className="eq-muted">{text.passwordHint}</p>
-          <label>{text.role}<select value={newRole} onChange={e => setNewRole(e.target.value === "STUDENT" ? "STUDENT" : "TEACHER")}><option value="TEACHER">{text.TEACHER}</option><option value="STUDENT">{text.STUDENT}</option></select></label>
+          <label>{text.role}<EqSelect value={newRole} onChange={e => setNewRole(e.target.value === "STUDENT" ? "STUDENT" : "TEACHER")}><option value="TEACHER">{text.TEACHER}</option><option value="STUDENT">{text.STUDENT}</option></EqSelect></label>
           <button type="submit" className="eq-user-primary">{pending ? text.loading : text.add}</button>
         </fieldset>
       </form>

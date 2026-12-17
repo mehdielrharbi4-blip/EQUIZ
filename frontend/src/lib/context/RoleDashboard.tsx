@@ -102,7 +102,7 @@ export function RoleDashboard({ role, initialSection = "dashboard" }: { role: Ro
     const params = new URLSearchParams(window.location.search)
     const savedRaw = window.localStorage.getItem(key)
     const saved = savedRaw ? (JSON.parse(savedRaw) as { section?: Section; moduleId?: string; chapterId?: string }) : null
-    const nextSection = (params.get("section") as Section | null) ?? saved?.section
+    const nextSection = (params.get("section") as Section | null) ?? initialSection
     const nextModule = params.get("module") ?? saved?.moduleId
     const nextChapter = params.get("chapter") ?? saved?.chapterId
     if (nextSection) setSection(nextSection)
@@ -166,7 +166,7 @@ export function RoleDashboard({ role, initialSection = "dashboard" }: { role: Ro
       <div className="eq-main">
         <header className="eq-topbar">
           <div className="eq-global-actions">
-            {user.session?.access_token&&<NotificationBell key={user.id} owner={user.id} token={user.session.access_token} disabled={quizBusy} onNavigate={(next,id)=>{setReportInbox(id.startsWith("course-report:"));navigate(next)}}/>}
+            {user.session?.access_token&&<NotificationBell key={user.id} owner={user.id} token={user.session.access_token} disabled={quizBusy} onNavigate={(next,id,meta)=>{setReportInbox(id.startsWith("course-report:"));if(typeof window!=="undefined"&&meta){const params=new URLSearchParams(window.location.search);if(meta.module_id)params.set("module",meta.module_id);if(meta.chapter_id)params.set("chapter",meta.chapter_id);if(meta.document_id)params.set("doc",meta.document_id);if(meta.assignment_id)params.set("assignment",meta.assignment_id);const qs=params.toString();if(qs)window.history.replaceState(null,"",`${window.location.pathname}?${qs}`)}const target=next==="modules"&&meta?.module_id&&meta?.chapter_id?"documents":next;navigate(target,meta?.module_id,meta?.chapter_id)}}/>}
             <section aria-label={t("ui.local_preferences")}><PreferenceControls iconOnly /></section>
           </div>
         </header>
@@ -176,7 +176,7 @@ export function RoleDashboard({ role, initialSection = "dashboard" }: { role: Ro
             {user.session?.access_token ? <AdminUsers key={user.session.access_token} token={user.session.access_token} /> : <p role="alert">{t("ui.session_changed")}</p>}
           </>) : role === "ADMIN" && section === "promotions" ? (<>
             {user.session?.access_token ? <AdminPromotions key={user.session.access_token} token={user.session.access_token} /> : <p role="alert">{t("ui.session_changed")}</p>}
-          </>) : role === "STUDENT" && section === "history" ? (user.session?.access_token ? <QuizHistory key={user.id} token={user.session.access_token} onNewQuiz={()=>navigate("quiz")}/> : <p role="alert">{t("ui.session_changed")}</p>) : role === "STUDENT" && section === "quiz" ? (user.session?.access_token ? <QuizFlow key={user.id} token={user.session.access_token} onBusy={setQuizBusy} onHistory={()=>{setQuizBusy(false);setSection("history")}}/> : <p role="alert">{t("ui.session_changed")}</p>) : (section === "modules" || section === "chapters" || section === "documents") ? (user.session?.access_token ? <ModuleWorkspace key={`${user.id}:${user.session.access_token}:${section}`} role={role} token={user.session.access_token} mode={section} initialModuleId={moduleId} initialChapterId={chapterId} onOpenSection={navigate} /> : <p role="alert">{t("ui.session_changed")}</p>) : <section className="space-y-3">
+          </>) : role === "STUDENT" && section === "history" ? (user.session?.access_token ? <QuizHistory key={user.id} token={user.session.access_token} onNewQuiz={()=>navigate("quiz")}/> : <p role="alert">{t("ui.session_changed")}</p>) : role === "STUDENT" && section === "quiz" ? (user.session?.access_token ? <QuizFlow key={user.id} token={user.session.access_token} onBusy={setQuizBusy} onHistory={()=>{setQuizBusy(false);setSection("history")}}/> : <p role="alert">{t("ui.session_changed")}</p>) : (section === "modules" || section === "chapters" || section === "documents") ? (user.session?.access_token ? <ModuleWorkspace key={`${user.id}:${user.session.access_token}:${section}:${moduleId??""}:${chapterId??""}`} role={role} token={user.session.access_token} mode={section} initialModuleId={moduleId} initialChapterId={chapterId} onOpenSection={navigate} /> : <p role="alert">{t("ui.session_changed")}</p>) : <section className="space-y-3">
             <h1>{t("nav.dashboard")}</h1>
             <ul className="eq-feature-grid">
               {spec.items.map(item => {

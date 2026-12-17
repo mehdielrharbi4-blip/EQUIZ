@@ -57,7 +57,10 @@ class TeacherAssignments(ModuleBase):
         form = DraftInput(data=request.data)
         form.is_valid(raise_exception=True)
         data = form.validated_data
-        settings = QuizConfiguration(data=data["config"])
+        raw_config = dict(data["config"])
+        source_mode = raw_config.pop("source", "bank")
+        manual_questions = raw_config.pop("manual_questions", None)
+        settings = QuizConfiguration(data=raw_config)
         settings.is_valid(raise_exception=True)
         config = settings.validated_data
         if data["due_at"] <= timezone.now():
@@ -71,10 +74,61 @@ class TeacherAssignments(ModuleBase):
             valid = list(module_students(module).filter(pk__in=recipients).values_list("pk", flat=True))
             if len(valid) != len(recipients):
                 return Response({"code": "INVALID_RECIPIENTS", "message": "Un destinataire est en double ou n’a plus accès au module."}, status=400)
-        candidates = bank_candidates(module, config)
-        preview = select_questions(candidates, config, random.SystemRandom())
-        if preview is None:
-            return stock_error(candidates, config)
+        if source_mode == "selected":
+            if not isinstance(manual_questions, list) or len(manual_questions) != config["count"]:
+                return Response({"code": "INVALID_SELECTED_QUESTIONS", "message": "Sélectionnez exactement le nombre de questions choisi."}, status=400)
+            preview = []
+            for idx, q in enumerate(manual_questions):
+                if not isinstance(q, dict):
+                    return Response({"code": "INVALID_SELECTED_QUESTIONS", "message": f"Question {idx + 1} invalide."}, status=400)
+                stem = str(q.get("stem", "")).strip()
+                choices = [str(c).strip() for c in (q.get("choices") or [])]
+                correct = list(q.get("correct") or [])
+                explanations = [str(e).strip() or "-" for e in (q.get("explanations") or ["-", "-", "-", "-"])]
+                if not stem or len(choices) != 4 or any(not c for c in choices) or len(correct) != 1 or correct[0] not in ("A", "B", "C", "D"):
+                    return Response({"code": "INVALID_SELECTED_QUESTIONS", "message": f"Question sélectionnée {idx + 1} incomplète."}, status=400)
+                if len(explanations) != 4:
+                    explanations = (explanations + ["-"] * 4)[:4]
+                preview.append({
+                    "id": str(q.get("id") or f"bank-{idx + 1}"),
+                    "stem": stem,
+                    "choices": choices,
+                    "correct": correct,
+                    "explanations": explanations,
+                    "difficulty": str(q.get("difficulty") or config["difficulty"]),
+                    "orientation": str(q.get("orientation") or (config["orientations"][0] if config["orientations"] else "knowledge")),
+                })
+            candidates = preview
+        elif source_mode == "manual":
+            if not isinstance(manual_questions, list) or len(manual_questions) != config["count"]:
+                return Response({"code": "INVALID_MANUAL_QUESTIONS", "message": "Renseignez exactement le nombre de questions choisi."}, status=400)
+            preview = []
+            for idx, q in enumerate(manual_questions):
+                if not isinstance(q, dict):
+                    return Response({"code": "INVALID_MANUAL_QUESTIONS", "message": f"Question {idx + 1} invalide."}, status=400)
+                stem = str(q.get("stem", "")).strip()
+                choices = [str(c).strip() for c in (q.get("choices") or [])]
+                correct = list(q.get("correct") or [])
+                explanations = [str(e).strip() or "-" for e in (q.get("explanations") or ["-", "-", "-", "-"])]
+                if not stem or len(choices) != 4 or any(not c for c in choices) or len(correct) != 1 or correct[0] not in ("A", "B", "C", "D"):
+                    return Response({"code": "INVALID_MANUAL_QUESTIONS", "message": f"Complétez l'énoncé, les 4 propositions et la bonne réponse de la question {idx + 1}."}, status=400)
+                if len(explanations) != 4:
+                    explanations = (explanations + ["-"] * 4)[:4]
+                preview.append({
+                    "id": str(q.get("id") or f"manual-{idx + 1}"),
+                    "stem": stem,
+                    "choices": choices,
+                    "correct": correct,
+                    "explanations": explanations,
+                    "difficulty": config["difficulty"],
+                    "orientation": config["orientations"][0] if config["orientations"] else "knowledge",
+                })
+            candidates = preview
+        else:
+            candidates = bank_candidates(module, config)
+            preview = select_questions(candidates, config, random.SystemRandom())
+            if preview is None:
+                return stock_error(candidates, config)
         titles = list(module.chapitres.filter(pk__in=config["chapters"]).order_by("date_creation").values_list("titre", flat=True))
         snapshot = {**config, "module": str(module.pk), "chapters": [str(pk) for pk in config["chapters"]],
                     "source": "chapter_bank", "chapter_titles": titles}

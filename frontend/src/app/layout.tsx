@@ -41,6 +41,10 @@ export default function RootLayout({ children }: LayoutProps) {
       className={`${inter.variable} ${geistMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
+      <head>
+        <link rel="preload" as="image" href="/logo_emines_blanc_transparent.png" />
+        <link rel="preload" as="image" href="/emines-logo.png" />
+      </head>
       <body className="min-h-full flex flex-col">
         <ThemeProvider>
           <LanguageProvider>

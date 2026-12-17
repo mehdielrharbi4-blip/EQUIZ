@@ -106,7 +106,7 @@ function LoginForm() {
       <aside className="eq-brand">
         <div className="eq-brand-header">
           <img
-            src="/logo_emines_blanc_transparent.png"
+            src="/logo_emines_blanc_transparent.png" decoding="sync" fetchPriority="high"
             alt="EMINES - UM6P"
             className="eq-brand-emblem"
           />

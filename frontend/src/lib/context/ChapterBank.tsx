@@ -1,10 +1,12 @@
 "use client"
+import { EqSelect } from "@/components/ui/EqSelect"
 
 import { useEffect, useState } from "react"
 import { chapterApi, type Page } from "./chapter-api"
 import { bankLetters, convertBank, type BankInput } from "./bank-converter"
 import { orientationLabels } from "./QuizOrientations"
 import { WorkspaceLoading } from "./WorkspaceLoading"
+import { AI_JSON_PROMPT, downloadJsonTemplate } from "./bankTemplate"
 
 const difficulties = { easy: "Facile", medium: "Intermédiaire", hard: "Difficile" } as const
 type Difficulty = keyof typeof difficulties
@@ -24,7 +26,7 @@ function QuestionFields({ value, onChange, manual }: { value: BankInput; onChang
       <label className="v8-field">Explication {letter}<input required maxLength={4000} value={value.explanations[i]} onChange={event =>
         onChange({ ...value, explanations: value.explanations.map((item, j) => i === j ? event.target.value : item) })} /></label>
     </div>)}
-    <label className="v8-field">Bonne réponse<select value={value.correct[0]} onChange={event => onChange({ ...value, correct: [event.target.value] })}>{bankLetters.map(letter => <option key={letter}>{letter}</option>)}</select></label>
+    <label className="v8-field">Bonne réponse<EqSelect value={value.correct[0]} onChange={event => onChange({ ...value, correct: [event.target.value] })}>{bankLetters.map(letter => <option key={letter}>{letter}</option>)}</EqSelect></label>
   </div>
 }
 
@@ -93,7 +95,39 @@ export function ChapterBank({ token, moduleId, chapterId, title, orientations }:
     setEdit(null); setRevision(value => value + 1); setNotice("Question enregistrée.")
   }
   return <section className="v8-card eq-bank" aria-label={`Banque de questions · ${title}`}>
-    <header className="v8-header"><div><h3>Banque de questions</h3><p>{title}</p></div>
+    <header className="v8-header" style={{ alignItems: "flex-start", justifyContent: "space-between", flexWrap: "wrap", gap: "12px" }}>
+      <div><h3>Banque de questions</h3><p>{title}</p></div>
+      <div style={{ display: "inline-flex", flexDirection: "column", alignItems: "center", gap: "6px" }}>
+        <button type="button" className="v8-secondary v8-auto" onClick={downloadJsonTemplate} style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          Modèle JSON
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            void navigator.clipboard.writeText(AI_JSON_PROMPT);
+            setNotice("Prompt IA copié ! Collez-le dans Gemini ou ChatGPT avec votre cours.");
+          }}
+          style={{
+            background: "transparent",
+            border: "none",
+            padding: 0,
+            fontSize: "0.8rem",
+            fontWeight: 500,
+            color: "#2563eb",
+            textDecoration: "underline",
+            textUnderlineOffset: "3px",
+            cursor: "pointer",
+            textAlign: "center",
+          }}
+        >
+          Copier le prompt IA
+        </button>
+      </div>
     </header>
     {error && <p role="alert">{error}</p>}{notice && <p role="status">{notice}</p>}
     <div className="eq-segmented-pills" role="tablist" aria-label="Actions de la banque">
@@ -105,8 +139,8 @@ export function ChapterBank({ token, moduleId, chapterId, title, orientations }:
         <fieldset disabled={busy}>
           <h4 className="eq-bank-step-title">1. Configuration pédagogique</h4>
           <div className="eq-bank-choice">
-            <label className="v8-field">Difficulté<select value={difficulty} onChange={event => setDifficulty(event.target.value as Difficulty)}>{Object.entries(difficulties).map(([key, text]) => <option key={key} value={key}>{text}</option>)}</select></label>
-            <label className="v8-field">Orientation pédagogique<select value={orientation} onChange={event => setOrientation(event.target.value)}>{orientations.map(value => <option key={value} value={value}>{label(value)}</option>)}</select></label>
+            <label className="v8-field">Difficulté<EqSelect value={difficulty} onChange={event => setDifficulty(event.target.value as Difficulty)}>{Object.entries(difficulties).map(([key, text]) => <option key={key} value={key}>{text}</option>)}</EqSelect></label>
+            <label className="v8-field">Orientation pédagogique<EqSelect value={orientation} onChange={event => setOrientation(event.target.value)}>{orientations.map(value => <option key={value} value={value}>{label(value)}</option>)}</EqSelect></label>
           </div>
           <label className="v8-field">Concept / Description pédagogique<textarea required maxLength={4000} rows={2} placeholder="Ex. Classes, objets, héritage et encapsulation" value={description} onChange={event => setDescription(event.target.value)} /></label>
           {mode !== "manual" && <label className="v8-field">Nombre de questions<input type="number" min={1} max={500} required value={count} onChange={event => setCount(Number(event.target.value))} /></label>}
@@ -139,8 +173,8 @@ export function ChapterBank({ token, moduleId, chapterId, title, orientations }:
     </div> : <>
       {data?.batches?.length ? <details><summary>Imports et déclarations pédagogiques</summary><ul>{data.batches.map(batch => <li key={batch.id}><strong>{difficulties[batch.difficulty]} · {label(batch.orientation)} · {batch.available}/{batch.expected_count}</strong><p>{batch.description}</p></li>)}</ul></details> : null}
       <div className="eq-bank-choice">
-        <label className="v8-field">Filtrer par difficulté<select value={filterDifficulty} onChange={event => { setPage(1); setFilterDifficulty(event.target.value) }}><option value="">Toutes les difficultés</option>{Object.entries(difficulties).map(([key, text]) => <option key={key} value={key}>{text}</option>)}</select></label>
-        <label className="v8-field">Filtrer par orientation<select value={filterOrientation} onChange={event => { setPage(1); setFilterOrientation(event.target.value) }}><option value="">Toutes les orientations</option>{orientations.map(value => <option key={value} value={value}>{label(value)}</option>)}</select></label>
+        <label className="v8-field">Filtrer par difficulté<EqSelect value={filterDifficulty} onChange={event => { setPage(1); setFilterDifficulty(event.target.value) }}><option value="">Toutes les difficultés</option>{Object.entries(difficulties).map(([key, text]) => <option key={key} value={key}>{text}</option>)}</EqSelect></label>
+        <label className="v8-field">Filtrer par orientation<EqSelect value={filterOrientation} onChange={event => { setPage(1); setFilterOrientation(event.target.value) }}><option value="">Toutes les orientations</option>{orientations.map(value => <option key={value} value={value}>{label(value)}</option>)}</EqSelect></label>
       </div>
       {!data ? !error && <WorkspaceLoading label="Chargement de la banque…" compact /> : !data.results.length ? <div className="eq-bank-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><p>Aucune question pour cette sélection.</p><span>Modifiez vos filtres ou ajoutez de nouvelles questions à ce chapitre.</span></div> :
         <ul className="eq-bank-questions">{data.results.map(question => <li key={question.id}>

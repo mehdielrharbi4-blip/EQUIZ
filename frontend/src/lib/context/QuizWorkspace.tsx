@@ -1,4 +1,5 @@
 "use client"
+import { EqSelect } from "@/components/ui/EqSelect"
 
 import { useEffect, useState } from "react"
 import { chapterApi, chapterPages } from "./chapter-api"
@@ -83,7 +84,7 @@ function OptionsForm({ token, module, onStart }: { token: string; module: string
       <QuizStep number={3} title="Paramètres" description="Laissez les orientations vides pour utiliser toutes celles du module.">
         <OrientationPicker allowed={options.orientations} value={orientations} onChange={setOrientations} />
         <div className="eq-bank-choice">
-          <label className="v8-field">Difficulté<select value={difficulty} onChange={event => setDifficulty(event.target.value)}><option value="easy">Facile</option><option value="medium">Intermédiaire</option><option value="hard">Difficile</option></select></label>
+          <label className="v8-field">Difficulté<EqSelect value={difficulty} onChange={event => setDifficulty(event.target.value)}><option value="easy">Facile</option><option value="medium">Intermédiaire</option><option value="hard">Difficile</option></EqSelect></label>
           <label className="v8-field">Nombre de questions<input required type="number" min={Math.max(1, orientations.length)} max={30} value={count} onChange={event => setCount(Number(event.target.value))} /></label>
         </div>
       </QuizStep>

@@ -1,4 +1,5 @@
 "use client"
+import { EqSelect } from "@/components/ui/EqSelect"
 
 import { useEffect, useRef, useState } from "react"
 import type { FormEvent } from "react"
@@ -92,8 +93,8 @@ function Members({ token, promo }: { token: string; promo: Promo }) {
     <h3>{t.members} — {promo.cursus} / {promo.niveau} / {promo.annee_diplomation}</h3>
     {mutation.notice && <OperationNotice message={t[mutation.notice]} success={mutation.notice==="success"} onClose={mutation.dismiss}/>}
     {!promo.archivee && <form onSubmit={e => { e.preventDefault(); apply("assign", email, role) }} className="eq-user-form">
-      <label>{t.email}<select required dir="ltr" value={email} disabled={directoryLoading||directoryError} onChange={e=>setEmail(e.target.value)}><option value="">{directoryLoading?t.loading:directoryError?t.error:"—"}</option>{accounts.map(a=><option key={a.id} value={a.email}>{a.email}</option>)}</select></label>
-      <label>{t.role}<select value={role} onChange={e => setRole(e.target.value === "TEACHER" ? "TEACHER" : "STUDENT")}><option value="STUDENT">{t.STUDENT}</option><option value="TEACHER">{t.TEACHER}</option></select></label>
+      <label>{t.email}<EqSelect required dir="ltr" value={email} disabled={directoryLoading||directoryError} onChange={e=>setEmail(e.target.value)}><option value="">{directoryLoading?t.loading:directoryError?t.error:"—"}</option>{accounts.map(a=><option key={a.id} value={a.email}>{a.email}</option>)}</EqSelect></label>
+      <label>{t.role}<EqSelect value={role} onChange={e => setRole(e.target.value === "TEACHER" ? "TEACHER" : "STUDENT")}><option value="STUDENT">{t.STUDENT}</option><option value="TEACHER">{t.TEACHER}</option></EqSelect></label>
       <button type="submit" className="eq-user-primary" disabled={mutation.pending||!email||directoryLoading||directoryError}>{t.assign}</button>
     </form>}
     {data === undefined ? <WorkspaceLoading label={t.loading} compact /> : data === null ? <p role="alert">{t.error}</p> : !data.results.length ? <p>{t.noMembers}</p> : <div className="eq-user-table"><table><tbody>{data.results.map(m => <tr key={m.id}><td>{m.prenom} {m.nom}</td><td dir="ltr">{m.email}</td><td>{t[m.role]}</td><td>{m.statut === "ACTIF" || m.statut === "DESACTIVE" || m.statut === "INVITE" ? t[m.statut] : "—"}</td><td>{!promo.archivee && <button type="button" className="eq-user-secondary" disabled={mutation.pending} onClick={() => apply("remove", m.id, m.role)}>{t.remove}</button>}</td></tr>)}</tbody></table></div>}

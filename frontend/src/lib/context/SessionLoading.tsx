@@ -1,5 +1,6 @@
 "use client"
 
+import Image from "next/image"
 import { usePathname } from "next/navigation"
 import { useLanguage } from "./LanguageProvider"
 import { WorkspaceLoading } from "./WorkspaceLoading"
@@ -17,7 +18,7 @@ export function AppShellSkeleton({ label }: { label?: string }) {
   const { locale, direction } = useLanguage()
   return <main dir={direction} className="eq-shell eq-shell-pending" aria-busy="true">
     <aside className="eq-sidebar eq-sidebar-pending" aria-hidden="true">
-      <div className="eq-sidebar-head"><span className="eq-pending-brand">E-QUIZ</span></div>
+      <button type="button" className="eq-sidebar-head eq-home-logo" aria-label="E-QUIZ" tabIndex={-1} style={{pointerEvents:"none"}}><Image src="/emines-logo.png" alt="EMINES" width={360} height={300} priority unoptimized /><span>E-QUIZ</span></button>
       <div className="eq-nav">
         <span className="eq-skel eq-skel-nav" />
         <span className="eq-skel eq-skel-nav" />
@@ -37,11 +38,7 @@ export function AppShellSkeleton({ label }: { label?: string }) {
 
 // Focused pages (configuration, session, history) have no sidebar: keep their top-aligned column.
 export function FocusedLoading({ label }: { label?: string }) {
-  const { locale, direction } = useLanguage()
-  return <main dir={direction} className="eq-content eq-focused-pending w-full max-w-3xl mx-auto" aria-busy="true">
-    <span className="eq-skel eq-skel-chip" aria-hidden="true" />
-    <WorkspaceLoading label={label ?? openingLabel[locale]} compact />
-  </main>
+  return <AppShellSkeleton label={label} />
 }
 
 export function SessionLoading() {
