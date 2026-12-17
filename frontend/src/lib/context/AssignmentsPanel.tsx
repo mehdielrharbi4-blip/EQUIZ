@@ -1,7 +1,7 @@
 "use client"
 import { EqSelect } from "@/components/ui/EqSelect"
 import {useEffect,useRef,useState} from "react"
-import {OrientationPicker} from "./QuizOrientations"
+import {OrientationPicker, orientationLabels} from "./QuizOrientations"
 import {ScientificText} from "./ScientificText"
 import {displayChoices} from "./choice-display"
 import {ChoiceIcon} from "./QuizChoice"
@@ -12,6 +12,14 @@ type Item={bank_based?:boolean;kind?:"homework"|"quiz";id:string;title:string;mo
 type Question={stem:string;choices:string[];correct?:string[];explanations?:string[];submitted?:string[]}
 type Module={id:string;titre:string;orientations?:string[]}
 type Chapter={id:string;titre:string}
+const orientLabelMap: Record<string, string> = Object.fromEntries(
+  Object.entries(orientationLabels).map(([k, v]) => [k.toLowerCase(), v])
+);
+function formatOrientation(raw: string): string {
+  const key = String(raw || "").trim().toLowerCase();
+  if (!key) return "";
+  return orientLabelMap[key] ?? orientationLabels[raw] ?? raw;
+}
 const letters=["A","B","C","D"]
 export function AssignmentsPanel({role,token}:{role:"TEACHER"|"STUDENT";token:string}){
  const [orientations,setOrientations]=useState<string[]>([])
@@ -63,6 +71,33 @@ export function AssignmentsPanel({role,token}:{role:"TEACHER"|"STUDENT";token:st
   })
   return ()=>{cancelled=true}
  },[teacher,module,selected,docs,sourceMode,token])
+ 
+  useEffect(() => {
+    try {
+      const raw = sessionStorage.getItem("equiz_assignment_draft_v1");
+      if (!raw) return;
+      const d = JSON.parse(raw);
+      if (typeof d.title === "string") setTitle(d.title);
+      if (typeof d.module === "string" && d.module) setModule(d.module);
+      if (Array.isArray(d.selected)) setSelected(d.selected);
+      if (Array.isArray(d.orientations)) setOrientations(d.orientations);
+      if (typeof d.difficulty === "string") setDifficulty(d.difficulty);
+      if (typeof d.count === "number") setCount(d.count);
+      if (typeof d.due === "string") setDue(d.due);
+      if (d.sourceMode === "bank" || d.sourceMode === "manual") setSourceMode(d.sourceMode);
+      if (Array.isArray(d.selectedBankIds)) setSelectedBankIds(d.selectedBankIds);
+      if (Array.isArray(d.manualQuestions)) setManualQuestions(d.manualQuestions);
+    } catch {}
+  }, []);
+
+  useEffect(() => {
+    try {
+      sessionStorage.setItem("equiz_assignment_draft_v1", JSON.stringify({
+        title, module, selected, orientations, difficulty, count, due, sourceMode, selectedBankIds, manualQuestions
+      }));
+    } catch {}
+  }, [title, module, selected, orientations, difficulty, count, due, sourceMode, selectedBankIds, manualQuestions]);
+
  const filteredBankQuestions=bankQuestions.filter(q=>{
   const matchDiff=!difficulty||q.difficulty===difficulty
   const matchOrient=!orientations.length||orientations.includes(q.orientation)
@@ -118,7 +153,7 @@ export function AssignmentsPanel({role,token}:{role:"TEACHER"|"STUDENT";token:st
                     <div style={{fontSize:"0.9rem",color:"#0f172a",fontWeight:500}}><ScientificText text={q.stem}/></div>
                     <div style={{display:"flex",flexWrap:"wrap",gap:"6px"}}>
                       <span style={{fontSize:"0.72rem",padding:"2px 8px",borderRadius:"999px",background:"#f1f5f9",color:"#334155",fontWeight:600}}>{q.chapterTitle}</span>
-                      <span style={{fontSize:"0.72rem",padding:"2px 8px",borderRadius:"999px",background:"#e0f2fe",color:"#0369a1",fontWeight:600}}>{q.orientation}</span>
+                      <span style={{fontSize:"0.72rem",padding:"2px 8px",borderRadius:"999px",background:"#e0f2fe",color:"#0369a1",fontWeight:600}}>{formatOrientation(q.orientation)}</span>
                       <span style={{fontSize:"0.72rem",padding:"2px 8px",borderRadius:"999px",background:q.difficulty==="hard"?"#fee2e2":q.difficulty==="easy"?"#dcfce7":"#fef3c7",color:q.difficulty==="hard"?"#991b1b":q.difficulty==="easy"?"#166534":"#92400e",fontWeight:600}}>{q.difficulty==="easy"?"Facile":q.difficulty==="hard"?"Difficile":"Intermédiaire"}</span>
                     </div>
                   </div>

@@ -1,6 +1,5 @@
 "use client"
 
-import { useEffect } from "react"
 import type { ReactNode } from "react"
 import { LogoutForm } from "./LogoutForm"
 import { SessionExit } from "./SessionExit"
@@ -14,13 +13,7 @@ import type { Role } from "@/lib/api/server-auth-core"
 export function ProtectedClient({ children, role, profileId }: { children: ReactNode; role: Role; profileId: string }) {
   const { user, loading, error, logoutPending } = useAuth()
   const { t } = useLanguage()
-  useEffect(() => {
-    const onPageShow = (event: PageTransitionEvent) => {
-      if (event.persisted) window.location.reload()
-    }
-    window.addEventListener("pageshow", onPageShow)
-    return () => window.removeEventListener("pageshow", onPageShow)
-  }, [])
+  
   if (logoutPending) return <SessionExit />
   if (loading) return <SessionLoading />
   if (!user || user.id !== profileId || user.role !== role) {

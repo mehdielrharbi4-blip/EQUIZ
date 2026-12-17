@@ -51,6 +51,7 @@ export class AuthCoordinator {
   private boundary = 0
   private signedOutObserved = false
   private job: Job | null = null
+  private currentUser: AuthUser | null = null
   private unsubscribe: (() => void) | null = null
   private seenEvent = false
   private seenInitial = false
@@ -79,6 +80,7 @@ export class AuthCoordinator {
 
   private write(session: Session | null, user: AuthUser | null, loading: boolean, error: string | null, logoutPending = false) {
     if (!this.active) return
+    this.currentUser = user
     this.publish({ user, supabaseUser: session?.user ?? null, session, loading, error, ...(logoutPending ? { logoutPending: true } : {}) })
   }
 
@@ -97,7 +99,8 @@ export class AuthCoordinator {
     }
     const generation = this.invalidate()
     const controller = new AbortController()
-    this.write(expectedRole ? null : session, null, true, null)
+    const keepUser = !expectedRole && this.currentUser && this.currentUser.supabaseUser?.id === session.user.id ? this.currentUser : null
+    this.write(expectedRole ? null : session, keepUser, !keepUser, null)
     const job: Job = {
       session, generation, controller, settled: false, result: null,
       promise: Promise.resolve(null),
