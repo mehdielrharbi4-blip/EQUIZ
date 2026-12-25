@@ -1,0 +1,11 @@
+.eq-chapter-list li + li { border-top: 1px solid var(--eq-border); }
+.eq-chapter-list .eq-chapter-row { padding: 6px 4px !important; border: 0 !important; }
+.eq-chapter-list button.eq-chapter-label, .eq-chapter-list button.eq-delete-chapter {
+  min-height: 40px !important; height: auto !important; width: auto !important; margin: 0 !important; padding: 0 !important;
+  border: 0 !important; background: transparent !important; box-shadow: none !important; transform: none !important;
+}
+.eq-chapter-list button.eq-chapter-label { gap: 10px !important; font-size: 1.05rem !important; font-weight: 600 !important; color: var(--eq-fg) !important; cursor: pointer; }
+.eq-chapter-list button.eq-chapter-label span + span { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1.5px; }
+.eq-chapter-list button.eq-chapter-label:hover { color: var(--eq-blue-dark) !important; }
+.eq-chapter-list button.eq-delete-chapter { font-size: 0.85rem !important; font-weight: 500 !important; color: var(--eq-danger) !important; }
+.eq-chapter-list button.eq-delete-chapter:hover { text-decoration: underline; text-underline-offset: 4px; }

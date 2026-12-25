@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "questions": [
+    {
+      "id": "addition-01",
+      "stem": "Combien vaut 7 + 8 ?",
+      "choices": [
+        "13",
+        "15",
+        "16",
+        "17"
+      ],
+      "correct": [
+        "B"
+      ],
+      "explanations": [
+        "-",
+        "7 + 8 = 15.",
+        "-",
+        "-"
+      ]
+    },
+    {
+      "id": "addition-02",
+      "stem": "Quelle somme est égale à 20 ?",
+      "choices": [
+        "8 + 11",
+        "3 + 18",
+        "12 + 8",
+        "9 + 10"
+      ],
+      "correct": [
+        "C"
+      ],
+      "explanations": [
+        "-",
+        "-",
+        "12 + 8 = 20.",
+        "-"
+      ]
+    },
+    {
+      "id": "addition-03",
+      "stem": "Lina a 14 cartes et en reçoit 9. Combien en a-t-elle maintenant ?",
+      "choices": [
+        "23",
+        "21",
+        "22",
+        "25"
+      ],
+      "correct": [
+        "A"
+      ],
+      "explanations": [
+        "14 + 9 = 23.",
+        "-",
+        "-",
+        "-"
+      ]
+    },
+    {
+      "id": "addition-04",
+      "stem": "Quel nombre complète 16 + □ = 25 ?",
+      "choices": [
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "correct": [
+        "D"
+      ],
+      "explanations": [
+        "-",
+        "-",
+        "-",
+        "25 − 16 = 9."
+      ]
+    },
+    {
+      "id": "addition-05",
+      "stem": "Quel calcul donne le même résultat que 17 + 6 ?",
+      "choices": [
+        "17 + 5",
+        "16 + 7",
+        "18 + 6",
+        "19 + 5"
+      ],
+      "correct": [
+        "B"
+      ],
+      "explanations": [
+        "-",
+        "On retire 1 au premier terme et on ajoute 1 au second. La somme reste 23.",
+        "-",
+        "-"
+      ]
+    }
+  ]
+}

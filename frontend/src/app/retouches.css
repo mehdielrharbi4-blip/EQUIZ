@@ -1,0 +1,32 @@
+html body .eq-center-modal-backdrop { background: rgba(10, 35, 71, 0.45) !important; backdrop-filter: blur(4px); }
+html body .eq-center-modal { width: min(400px, 100%) !important; padding: 28px !important; gap: 12px !important; text-align: center !important;
+  border: 0 !important; border-radius: 22px !important; background: var(--eq-surface) !important; box-shadow: 0 24px 60px rgba(10, 35, 71, 0.25) !important; }
+html body .eq-center-modal::before { content: ""; justify-self: center; align-self: center; flex-shrink: 0; width: 56px; height: 56px; border-radius: 50%;
+  background: var(--eq-blue-pale) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232f80ed' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 11v6M12 7h.01'/%3E%3C/svg%3E") center / 30px no-repeat; }
+html body .eq-center-modal[data-severity="error"]::before { background-color: #fdecec; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d64545' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 7v6M12 17h.01'/%3E%3C/svg%3E"); }
+html body .eq-center-modal :is(h2, h3) { margin: 0 !important; font-size: 1.15rem !important; font-weight: 700 !important; color: var(--eq-marine) !important; }
+html body .eq-center-modal p { margin: 0 !important; color: var(--eq-fg-muted) !important; line-height: 1.55; }
+html body .eq-center-modal-actions { display: flex !important; justify-content: stretch !important; margin-top: 10px; }
+html body .eq-center-modal button { flex: 1; width: 100% !important; min-height: 46px !important; border: 0 !important; border-radius: 12px !important;
+  background: var(--eq-blue-primary) !important; color: #fff !important; font-weight: 700 !important; }
+
+.eq-recent-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+.eq-recent-heading .eqx-upload { min-height: 42px; padding: 0 18px; border: 0; border-radius: 12px; background: var(--eq-blue-primary); color: #fff; font-size: 0.9rem; font-weight: 700; cursor: pointer; }
+
+/* eqx-messages */
+html body .eq-center-modal-body button { margin-top: 14px; }
+html body .eq-center-modal:has(.eq-center-modal-body button) .eq-center-modal-actions { margin-top: 0; }
+html body .eq-center-modal:has(.eq-center-modal-body button) .eq-center-modal-actions button { background: var(--eq-blue-pale) !important; color: var(--eq-blue-dark) !important; }
+html body dialog.eq-operation-dialog { position: fixed; inset: 0; margin: auto; width: min(400px, calc(100% - 32px)); height: fit-content; padding: 28px; border: 0; border-radius: 22px; text-align: center; background: var(--eq-surface); color: var(--eq-fg); box-shadow: 0 24px 60px rgba(10, 35, 71, 0.25); }
+html body dialog.eq-operation-dialog::backdrop { background: rgba(10, 35, 71, 0.45); backdrop-filter: blur(4px); }
+html body .eq-operation-dialog .eq-operation-icon { display: grid; place-items: center; width: 56px; height: 56px; margin: 0 auto 12px; border-radius: 50%; background: var(--eq-blue-pale); color: var(--eq-blue-primary); font-size: 24px; font-weight: 800; }
+html body .eq-operation-dialog .eq-operation-icon[data-success="false"] { background: #fdecec; color: #d64545; }
+html body .eq-operation-dialog .eq-operation-icon svg { width: 28px; height: 28px; }
+html body .eq-operation-dialog button { width: 100%; min-height: 46px; margin-top: 18px; border: 0; border-radius: 12px; background: var(--eq-blue-primary); color: #fff; font-weight: 700; }
+.eqx-gen { display: flex; flex-direction: column; align-items: center; gap: 12px; width: min(440px, 100%); margin: 24px auto; padding: 36px 28px; text-align: center; border: 1px solid var(--eq-border); border-radius: 22px; background: var(--eq-surface); box-shadow: 0 12px 32px rgba(10, 35, 71, 0.08); }
+.eqx-gen h3 { margin: 0; font-size: 1.15rem; font-weight: 700; color: var(--eq-marine); }
+.eqx-gen p { margin: 0; color: var(--eq-fg-muted); font-size: 0.9rem; }
+.eqx-spinner { width: 52px; height: 52px; border: 4px solid var(--eq-blue-pale); border-top-color: var(--eq-blue-primary); border-radius: 50%; animation: eqx-spin 0.9s linear infinite; }
+.eqx-gen button.eqx-cancel { margin-top: 8px; padding: 0 12px; min-height: 40px; border: 0; background: transparent; color: var(--eq-fg-muted); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+@keyframes eqx-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .eqx-spinner { animation: none; } }

@@ -1,0 +1,120 @@
+﻿/* ==========================================================================
+   E-QUIZ UI POLISH DEFINITIF (Vraies classes: .eq-document-row, .v8-actions, .eq-brand-emblem)
+   ========================================================================== */
+
+/* --- 1. Boutons PDF alignés proprement à droite du nom du fichier --- */
+.eq-document-row {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 1rem !important;
+  flex-wrap: wrap !important;
+  padding: 0.9rem 1rem !important;
+  border-radius: 14px !important;
+}
+
+.eq-document-row > p {
+  margin: 0 !important;
+  flex: 1 1 260px !important;
+  min-width: 0 !important;
+  line-height: 1.45 !important;
+}
+
+.eq-document-row .v8-actions {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 0.5rem !important;
+  width: auto !important;
+  flex: 0 0 auto !important;
+  margin-top: 0 !important;
+}
+
+.eq-document-row .v8-actions > button {
+  width: auto !important;
+  flex: 0 0 auto !important;
+  min-width: 112px !important;
+  padding: 0.5rem 1rem !important;
+  border-radius: 10px !important;
+  font-size: 0.875rem !important;
+  font-weight: 500 !important;
+  white-space: nowrap !important;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.12s ease !important;
+}
+
+.eq-document-row .v8-actions > button:active {
+  transform: scale(0.98);
+}
+
+@media (max-width: 640px) {
+  .eq-document-row {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+  .eq-document-row .v8-actions {
+    width: 100% !important;
+    justify-content: stretch !important;
+  }
+  .eq-document-row .v8-actions > button {
+    flex: 1 1 50% !important;
+  }
+}
+
+/* --- 2. Selects arrondis et fluides --- */
+select {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  border-radius: 12px !important;
+  border: 1px solid #cbd5e1 !important;
+  background-color: #ffffff !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%231e3a8a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 0.85rem center !important;
+  background-size: 16px 16px !important;
+  padding: 0.65rem 2.5rem 0.65rem 0.95rem !important;
+  font-size: 0.925rem !important;
+  line-height: 1.4 !important;
+  color: #0f172a !important;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease !important;
+  cursor: pointer;
+}
+
+select:focus {
+  outline: none !important;
+  border-color: #2563eb !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16) !important;
+}
+
+/* --- 3. Logo stable dans la barre bleue (évite le saut E-QUIZ -> logo) --- */
+.eq-brand-header {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.75rem !important;
+  min-height: 44px !important;
+}
+
+.eq-brand-emblem {
+  display: inline-block !important;
+  height: 36px !important;
+  width: auto !important;
+  min-width: 36px !important;
+  flex-shrink: 0 !important;
+  object-fit: contain !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* --- 4. Transition douce au changement de vue --- */
+@keyframes eqFadeInSoft {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+main,
+.eq-recent-workspace,
+.v8-card {
+  animation: eqFadeInSoft 0.2s ease-out both;
+}

@@ -1,0 +1,28 @@
+name: equiz-test
+
+services:
+  postgres-test:
+    image: pgvector/pgvector:0.8.2-pg17
+    platform: linux/amd64
+    container_name: equiz-postgres-test
+    env_file:
+      - backend/.env.test
+    environment:
+      - POSTGRES_DB=equiz_test
+      - POSTGRES_USER=equiz_test_user
+      - POSTGRES_PASSWORD=${EQUIZ_TEST_DB_PASSWORD:?Missing test database password}
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - equiz_test_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U equiz_test_user -d equiz_test"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    restart: "no"
+
+volumes:
+  equiz_test_pgdata:
+    name: equiz_test_pgdata

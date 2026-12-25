@@ -1,0 +1,34 @@
+# Secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+
+# Dependances et fichiers generes
+node_modules/
+.next/
+coverage/
+__pycache__/
+*.pyc
+venv/
+.venv*/
+*.tsbuildinfo
+next-env.d.ts
+
+# Donnees locales, journaux, sauvegardes
+*.sqlite3
+*.dump
+*.log
+*.bak
+*.bak2
+_bak*/
+_backups/
+*.zip
+
+# Systeme et editeurs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

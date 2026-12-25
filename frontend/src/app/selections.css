@@ -1,0 +1,28 @@
+/* Grille commune : chapitres et orientations */
+html body .eq-chapter-pills, html body .eq-orientation-picker .eq-choice-grid {
+  display: grid !important; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)) !important; gap: 12px !important;
+}
+/* Cases a choisir */
+html body .eq-chapter-pill, html body .eq-orientation-picker .eq-choice-grid > *, html body .eq-quiz-row, html body .eq-quiz-choice, html body .v8-type, html body .eq-people-results label {
+  box-sizing: border-box !important; min-height: 52px !important; margin: 0 !important; padding: 9px 14px !important;
+  border: 1px solid var(--eq-border) !important; border-radius: 12px !important; background: var(--eq-surface) !important;
+  box-shadow: none !important; transform: none !important; font-size: 0.92rem !important; font-weight: 600 !important; cursor: pointer;
+}
+html body .eq-chapter-pill, html body .eq-orientation-picker .eq-choice-grid > * { width: 100% !important; max-width: none !important; height: 100% !important; }
+html body .eq-chapter-pill:hover, html body .eq-orientation-picker .eq-choice-grid > *:hover, html body .eq-quiz-row:hover, html body .eq-quiz-choice:hover, html body .v8-type:hover, html body .eq-people-results label:hover {
+  border-color: var(--eq-blue-primary) !important;
+}
+html body :is(.eq-chapter-pill, .eq-quiz-row, .eq-quiz-choice)[data-selected="true"],
+html body .eq-orientation-picker .eq-choice-grid > :is([data-selected="true"], [aria-pressed="true"], :has(input:checked)),
+html body :is(.v8-type, .eq-people-results label):has(input:checked) {
+  border-color: var(--eq-blue-primary) !important; background: var(--eq-blue-pale) !important;
+}
+html body .eq-orientation-picker .eq-choice-icon { width: 32px !important; height: 32px !important; border-radius: 9px !important; }
+html body .eq-orientation-picker .eq-choice-icon svg { width: 18px !important; height: 18px !important; }
+/* Listes deroulantes */
+html body .eq-select-trigger, html body .eq-custom-select-trigger {
+  box-sizing: border-box !important; height: 48px !important; min-height: 48px !important; padding: 0 14px !important;
+  border: 1px solid var(--eq-border) !important; border-radius: 12px !important; background: var(--eq-surface) !important;
+  font-size: 0.92rem !important; font-weight: 600 !important;
+}
+html body input:is([type="checkbox"], [type="radio"]) { accent-color: var(--eq-blue-primary) !important; }
